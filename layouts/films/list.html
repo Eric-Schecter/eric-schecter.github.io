@@ -1,0 +1,11 @@
+{{ define "main" }}
+<film-gallery class="films-page" tabindex="0" aria-label="Films">
+  {{ range $index, $film := site.Data.films.films }}
+  <section class="film-slide" id="film-{{ add $index 1 }}" aria-label="{{ .title }}">
+    <video controls playsinline preload="none"
+      poster="{{ .poster | relURL }}" data-video="{{ .video | relURL }}" aria-label="{{ .title }}"></video>
+    <a class="film-back" href="{{ "" | relURL }}">← Home</a>
+  </section>
+  {{ end }}
+</film-gallery>
+{{ end }}

@@ -26,8 +26,7 @@
    document.getElementById('stopState').style.display = source ? 'none' : 'inline';
    btn.setAttribute('aria-label', source ? 'Pause music' : 'Play music');
  };
- const stop = () => {
-   remember(false);
+ const pause = () => {
    version++;
    if (source) {
      offset = (offset + ctx.currentTime - started) % buffer.duration;
@@ -76,9 +75,10 @@
    current.onended = () => { if (source === current) { source = null; ui(); } };
    ui();
  };
+ const stop = () => { remember(false); pause(); };
  const play = () => { remember(true); return start(); };
- const tryAutoplay = () => { if (enabled && !source) start().catch(() => ui()); };
- window.eileenMusic = { play, stop, get playing() { return !!source; } };
+ const tryAutoplay = () => { if (enabled && !source && !document.querySelector('.films-page')) start().catch(() => ui()); };
+ window.eileenMusic = { play, stop, pauseForVideo: pause, get playing() { return !!source; } };
  btn.addEventListener('click', event => {
    event.stopPropagation();
    if (source) stop();

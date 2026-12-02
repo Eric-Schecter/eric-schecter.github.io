@@ -455,3 +455,46 @@ body:has(.games-page) .nautical-background
 
   .game-card:hover img, .game-card:focus-visible img
     transform: none
+
+body:has(.films-page)
+  overflow: hidden
+
+.films-page
+  position: fixed
+  inset: 0
+  z-index: 10000
+  display: block
+  overflow-y: auto
+  overscroll-behavior-y: contain
+  scroll-snap-type: y mandatory
+  background: #08090c
+  color: white
+
+.film-slide
+  position: relative
+  height: 100%
+  scroll-snap-align: start
+  scroll-snap-stop: always
+
+  video, img
+    display: block
+    width: 100%
+    height: 100%
+    margin: 0
+    object-fit: contain
+
+.film-back
+  display: inline-block
+  padding: .5rem 1rem
+  border-radius: 999px
+  background: rgba(8, 9, 12, .82)
+  color: white
+
+  &:hover, &:focus-visible
+    background: white
+    color: #08090c
+
+.film-back
+  position: absolute
+  top: calc(1rem + env(safe-area-inset-top))
+  left: calc(1rem + env(safe-area-inset-left))

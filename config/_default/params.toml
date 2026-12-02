@@ -11,6 +11,7 @@ logo = "" # if the value is an empty string, the site title will be shown instea
 faviconsDir = "images/icons/" # with a trailing slash
 blogDir = "posts" # edit
 
+showFilms = true # Set to true to show the Films navigation icon.
 showBlog = false # Set to true to show the Blog navigation icon.
 
 showStoryLab = false # Set to true to restore the Story Lab navigation icon.
