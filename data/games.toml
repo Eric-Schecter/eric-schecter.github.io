@@ -57,3 +57,8 @@ url = "https://eric-schecter.github.io/valley-chronicle/"
 name = "Song Beyond the Mist"
 image = "images/games/song-beyond-the-mist.png"
 url = "https://eric-schecter.github.io/song-beyond-the-mist/"
+
+[[games]]
+name = "Lunaria"
+image = "images/games/lunaria.png"
+url = "https://eric-schecter.github.io/lunaria/"
