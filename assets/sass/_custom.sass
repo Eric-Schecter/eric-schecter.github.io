@@ -567,3 +567,7 @@ body:has(.films-page)
 .article_thumb:has(.sailing-preview[data-src$="/ocean-fleet-full.gif"])
   height: auto
   aspect-ratio: 344 / 198
+
+// Hide the theme's heading permalink icons on sailing project details.
+.post:not(.workshop-detail) .post_inner :is(h2, h3, h4, h5, h6) > a.link
+  display: none
