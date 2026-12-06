@@ -2,6 +2,7 @@
 date = '2026-09-14T12:27:00+08:00'
 title = 'Ocean2'
 image = "/images/ocean2-2.png"
+preview = "images/previews/ocean2.gif"
 +++
 
 ---

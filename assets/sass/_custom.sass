@@ -541,3 +541,29 @@ body:has(.films-page)
 
     &::after
       transition: none
+
+.article_thumb:has(.sailing-preview)
+  position: relative
+  overflow: hidden
+
+.sailing-preview
+  position: absolute
+  inset: 0
+  width: 100%
+  height: 100%
+  margin: 0
+  object-fit: cover
+  opacity: 0
+  pointer-events: none
+
+@media (prefers-reduced-motion: no-preference)
+  .has-sailing-preview:is(:hover, :focus-within)
+    .sailing-preview.is-ready
+      opacity: 1
+      transform: none
+      z-index: 1
+
+// Match the Ocean clip so its full frame fills the thumbnail.
+.article_thumb:has(.sailing-preview[data-src$="/ocean-fleet-full.gif"])
+  height: auto
+  aspect-ratio: 344 / 198

@@ -3,6 +3,7 @@ date = '2026-10-15T12:00:00+08:00'
 publishDate = '2026-10-13T00:00:00+08:00'
 title = 'Voyager Atlas'
 image = "/images/voyager-atlas.png"
+preview = "images/previews/voyager-atlas.gif"
 +++
 
 ---
