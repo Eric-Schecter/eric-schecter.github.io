@@ -12,21 +12,24 @@
     </a>
     <div class="nav-actions" style="display: flex; align-items: center; gap: 20px; ">
       {{ if site.Params.showStoryLab }}
-      <a href="https://eric-schecter.github.io/story-lab/" target="_self" aria-label="Story Lab 故事实验室" title="Story Lab 故事实验室" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      <a href="https://eric-schecter.github.io/story-lab/" target="_self" aria-label="Story Lab 故事实验室" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1ZM12 5v15" />
           <path d="M5 8c1.5-.3 2.5-.1 4 .5M5 12c1.5-.3 2.5-.1 4 .5M15 8.5c1.5-.6 2.5-.8 4-.5M15 12.5c1.5-.6 2.5-.8 4-.5" />
         </svg>
       </a>
       {{ end }}
-      <a href="https://eric-schecter.github.io/audio-lab/" target="_self" aria-label="Audio Lab 音频实验室" title="Audio Lab 音频实验室" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      {{ if site.Params.showAudioLab }}
+      <a href="https://eric-schecter.github.io/audio-lab/" target="_self" aria-label="Audio Lab 音频实验室" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
           <path d="M14 2v6h6M12 17v-6l4 1" />
           <ellipse cx="10" cy="17" rx="2" ry="1.5" />
         </svg>
       </a>
-      <a href="https://eric-schecter.github.io/game-lab/" target="_self" aria-label="Game Lab 游戏实验室" title="Game Lab 游戏实验室" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      {{ end }}
+      {{ if site.Params.showGameLab }}
+      <a href="https://eric-schecter.github.io/game-lab/" target="_self" aria-label="Game Lab 游戏实验室" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7.5 6h9a4 4 0 0 1 3.9 3.1l1.3 6a3.2 3.2 0 0 1-5.4 3l-2.1-2.1H9.8l-2.1 2.1a3.2 3.2 0 0 1-5.4-3l1.3-6A4 4 0 0 1 7.5 6Z" />
           <path d="M7.5 9v5M5 11.5h5" />
@@ -34,25 +37,26 @@
           <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none" />
         </svg>
       </a>
-      <a href="https://github.com/Eric-Schecter" target="_self" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      {{ end }}
+      <a href="https://github.com/Eric-Schecter" target="_self" aria-label="GitHub" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" role="img" class="octicon octicon-mark-github d-block" viewBox="0 0 16 16" width="32" height="32" fill="currentColor">
           <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
         </svg>
       </a>
-      <a href="{{ "workshop/" | relURL }}" aria-label="Geometry & Graphics" title="Geometry & Graphics" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      <a href="{{ "workshop/" | relURL }}" aria-label="Geometry & Graphics" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="5" r="2" />
           <path d="M12 1v2M11 7 5 21M13 7l6 14M8 14a7 7 0 0 0 8 0M18 11l2-1" />
         </svg>
       </a>
-      <a href="{{ "games/" | relURL }}" class="nav-games" aria-label="Games" title="Games" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      <a href="{{ "games/" | relURL }}" class="nav-games" aria-label="Games" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="9" cy="5" r="3" />
           <path d="M9 8v8M4 14h16l2 6H2ZM7 20v2m10-2v2M15 11h2m2 0h1" />
         </svg>
       </a>
       {{ if site.Params.showFilms }}
-      <a href="{{ "films/" | relURL }}" aria-label="Films" title="Films" style="flex: 0; padding: 0;">
+      <a href="{{ "films/" | relURL }}" aria-label="Films" style="flex: 0; padding: 0;">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <path d="M7 4v16M17 4v16M3 9h4m-4 6h4M17 9h4m-4 6h4" />
@@ -60,13 +64,13 @@
       </a>
       {{ end }}
       {{ if site.Params.showBlog }}
-      <a href="{{ "blog/" | relURL }}" aria-label="Blog 航海日志" title="Blog 航海日志" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      <a href="{{ "blog/" | relURL }}" aria-label="Blog 航海日志" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9M16 3l5 5M10 14l1-5 7-7 4 4-7 7ZM7 17h9" />
         </svg>
       </a>
       {{ end }}
-      <a href="{{ "support/" | relURL }}" aria-label="A Coin for the Voyage" title="A Coin for the Voyage" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
+      <a href="{{ "support/" | relURL }}" aria-label="A Coin for the Voyage" style="flex: 0;cursor: pointer;padding-right: 0;padding-left: 0;">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 8h1a3 3 0 0 1 0 6h-1M3 8h15v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM6 2v3M10 2v3M14 2v3" />
         </svg>
@@ -78,3 +82,14 @@
     </div>
   </nav>
 </header>
+<script>
+  document.querySelectorAll('.nav-actions > a[aria-label]').forEach(link => {
+    link.addEventListener('click', event => {
+      link.classList.add('nav-tooltip-dismissed');
+      const resetEvent = event.detail === 0 ? 'blur' : 'pointerleave';
+      link.addEventListener(resetEvent, () => {
+        link.classList.remove('nav-tooltip-dismissed');
+      }, { once: true });
+    });
+  });
+</script>
