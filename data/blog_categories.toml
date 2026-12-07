@@ -1,0 +1,19 @@
+[[items]]
+id = "graphics"
+label = "图形学"
+
+[[items]]
+id = "engine"
+label = "渲染引擎"
+
+[[items]]
+id = "game-rendering"
+label = "性能优化"
+
+[[items]]
+id = "technical-art"
+label = "视觉效果"
+
+[[items]]
+id = "graphics-tools"
+label = "图形工具"

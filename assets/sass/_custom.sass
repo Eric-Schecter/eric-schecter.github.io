@@ -204,40 +204,122 @@ body
   letter-spacing: .12em
   font-size: .85rem
 
-.blog-entry
-  & + .blog-entry
-    border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent)
+.blog-sort
+  display: flex
+  flex-wrap: wrap
+  justify-content: flex-end
+  gap: .35rem
+  margin-bottom: 1rem
 
-  time
+  a
+    padding: .35rem .7rem
+    border: 1px solid transparent
+    border-radius: .45rem
+    color: var(--text)
     font-size: .85rem
-    opacity: .65
 
-  h2
-    margin: .65rem 0
-    line-height: 1.4
+    &:hover, &[aria-current="true"]
+      background: var(--card-surface)
+      border-color: color-mix(in srgb, var(--text) 22%, transparent)
 
-  p
-    margin-bottom: 1rem
-    opacity: .8
+    &[aria-current="true"]
+      font-weight: 700
 
-.blog-entry-link
-  display: block
-  padding: 2rem 1.2rem
-  border-radius: .5rem
-  color: var(--text)
-  transition: background-color .2s ease
+.blog-index
+  max-width: 1120px
 
-  h2
-    transition: color .2s ease
+.blog-index-title
+  margin: 0 0 2rem
+  font-size: clamp(2.8rem, 8vw, 4.6rem)
+  letter-spacing: -.05em
 
-  p
+.blog-posts-heading
+  display: flex
+  flex-wrap: wrap
+  justify-content: space-between
+  gap: .6rem 1rem
+  margin-bottom: 1rem
+
+  .blog-sort
     margin-bottom: 0
 
-  &:hover, &:focus-visible
-    background-color: var(--card-surface)
+.blog-categories
+  justify-content: flex-start
 
-    h2
-      color: var(--chart-route)
+.blog-card-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  grid-auto-rows: 1fr
+  gap: 1rem
+
+.blog-card a
+  display: block
+  box-sizing: border-box
+  height: 100%
+  overflow: hidden
+  color: var(--text)
+  background: var(--card-surface)
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent)
+  border-radius: .75rem
+
+  &:hover, &:focus-visible
+    border-color: var(--chart-route)
+
+.blog-card-media
+  aspect-ratio: 2 / 1
+  background: #09162a
+
+  img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    margin: 0
+    border-radius: 0
+
+.blog-card-meta
+  display: flex
+  flex-wrap: wrap
+  gap: .45rem
+  align-items: baseline
+
+  span
+    font-size: .8rem
+    opacity: .72
+
+.blog-card-text
+  padding: 1rem
+
+  time
+    font-size: .83rem
+    opacity: .7
+    font-variant-numeric: tabular-nums
+
+  h2, p
+    display: -webkit-box
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: 2
+    overflow: hidden
+    overflow-wrap: anywhere
+
+  h2
+    margin: .4rem 0
+    font-size: 1.1rem
+    line-height: 1.35
+
+  p
+    margin: 0
+    font-size: .9rem
+    line-height: 1.5
+    opacity: .75
+
+@media (max-width: 840px)
+  .blog-card-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media (max-width: 540px)
+  .blog-card-grid
+    grid-template-columns: minmax(0, 1fr)
 
 .blog-prose a
   color: var(--chart-route)
@@ -245,18 +327,36 @@ body
   text-underline-offset: 4px
 
 .blog-prose
-  line-height: 1.9
+  line-height: 1.8
   overflow-wrap: anywhere
 
-  p, ul, ol, pre, blockquote
-    margin: 0 0 1.5rem
+  p, ul, ol, pre, blockquote, .highlight
+    margin: 0 0 1.25rem
 
   h2, h3, h4
-    margin: 2.5rem 0 1rem
-    line-height: 1.5
+    padding: 0
+    line-height: 1.4
+
+  h2
+    margin: 2.2rem 0 .9rem
+
+  h3
+    margin: 1.8rem 0 .75rem
+
+  h4
+    margin: 1.4rem 0 .6rem
+
+  h2 + h3, h3 + h4
+    margin-top: .75rem
 
   ul, ol
     padding-left: 1.5rem
+
+  li
+    margin-bottom: .35rem
+
+    &:last-child
+      margin-bottom: 0
 
   blockquote
     padding: 1rem 1.4rem
@@ -269,21 +369,37 @@ body
     p:last-child
       margin-bottom: 0
 
+  .highlight pre
+    margin: 0
+
   pre
     max-width: 100%
     overflow-x: auto
     padding: 1rem
+    line-height: 1.6
 
   img
+    display: block
     max-width: 100%
     height: auto
+    margin: 0
     border-radius: .5rem
 
 .blog-pagination
+  &[hidden]
+    display: none
+
   display: flex
   justify-content: center
   gap: 1.5rem
   margin-top: 2rem
+
+.blog-scroll-status
+  min-height: 1px
+  text-align: center
+  margin-top: .5rem
+  font-size: .85rem
+  opacity: .72
 
 @media (max-width: 700px)
   .nav-menu
@@ -577,3 +693,90 @@ body:has(.films-page)
 // Hide the theme's heading permalink icons on sailing project details.
 .post:not(.workshop-detail) .post_inner :is(h2, h3, h4, h5, h6) > a.link
   display: none
+
+// VS Code inspired colors for blog code samples.
+.blog-prose .highlight
+  --code-bg: #ffffff
+  --code-text: #000000
+  --code-line-number: #616161
+  --code-keyword: #0000ff
+  --code-type: #267f99
+  --code-string: #a31515
+  --code-number: #098658
+  --code-comment: #008000
+  --code-function: #795e26
+  --code-directive: #af00db
+
+  &:not(.sans)::before
+    content: none
+
+  pre
+    display: block
+    padding: 1rem 1.125rem
+    border: 1px solid color-mix(in srgb, var(--code-text) 15%, transparent)
+    border-radius: 8px
+    background: var(--code-bg) !important
+    color: var(--code-text) !important
+    white-space: pre
+    overflow-wrap: normal
+    font: 400 .875rem/1.3 "Cascadia Code", Menlo, Consolas, monospace
+
+  code
+    font: inherit
+    white-space: inherit
+
+  .chroma
+    span
+      font-weight: inherit
+
+    .ln
+      display: inline-block
+      min-width: 2ch
+      margin: 0 1.25ch 0 0
+      padding-right: .75ch
+      color: var(--code-line-number)
+      background: var(--code-bg)
+      text-align: right
+      user-select: none
+
+    .k, .kc, .kd, .kp, .kr, .ow
+      color: var(--code-keyword)
+
+    .kn, .cp, .cpf
+      color: var(--code-directive)
+
+    .kt, .nc, .nn, .nb
+      color: var(--code-type)
+
+    .s, .sa, .sb, .sc, .sd, .s1, .s2, .se, .sh, .si, .sr, .ss, .sx, .dl
+      color: var(--code-string)
+
+    .m, .mb, .mf, .mh, .mi, .mo, .il
+      color: var(--code-number)
+
+    .c, .ch, .cm, .c1, .cs
+      color: var(--code-comment)
+      font-style: normal
+      background: none
+
+    .nf, .fm
+      color: var(--code-function)
+
+@mixin blog-code-dark
+  --code-bg: #1e1e1e
+  --code-text: #d4d4d4
+  --code-line-number: #a0a0a0
+  --code-keyword: #569cd6
+  --code-type: #4ec9b0
+  --code-string: #ce9178
+  --code-number: #b5cea8
+  --code-comment: #7ca668
+  --code-function: #dcdcaa
+  --code-directive: #c586c0
+
+html[data-mode="dim"] .blog-prose .highlight
+  @include blog-code-dark
+
+@media (prefers-color-scheme: dark)
+  html:not([data-mode="lit"]) .blog-prose .highlight
+    @include blog-code-dark

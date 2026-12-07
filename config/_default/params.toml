@@ -14,6 +14,6 @@ blogDir = "posts" # edit
 showAudioLab = false
 showGameLab = false
 showFilms = false # Set to true to show the Films navigation icon.
-showBlog = false # Set to true to show the Blog navigation icon.
+showBlog = true # Set to true to show the Blog navigation icon.
 
 showStoryLab = false # Set to true to restore the Story Lab navigation icon.

@@ -1,23 +1,58 @@
 {{ define "main" }}
-<section class="wrap blog-page" aria-label="Blog">
-  {{ $paginator := .Paginate .RegularPages.ByDate.Reverse 8 }}
-  {{ range $paginator.Pages }}
-  <article class="blog-entry">
-    <a class="blog-entry-link" href="{{ .RelPermalink }}">
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
-    <h2>{{ .Title }}</h2>
-    <p>{{ .Description | default (.Summary | plainify | truncate 120) }}</p>
-    </a>
-  </article>
-  {{ else }}
-  <p>日志即将启航。</p>
+<section class="wrap blog-page blog-index" aria-label="Blog" data-blog-scroll>
+  {{ $blog := site.GetPage "/blog" }}
+  {{ $descending := .Params.blogNumberDescending | default false }}
+  {{ $category := .Params.blogCategory | default "" }}
+  {{ $categoryPath := "/blog" }}
+  {{ $posts := where $blog.RegularPages "Draft" false }}
+  {{ if $category }}
+    {{ $categoryPath = printf "/blog/%s" $category }}
+    {{ $posts = where $posts "Params.blogcategory" $category }}
   {{ end }}
+  {{ $earliest := site.GetPage $categoryPath }}
+  {{ $latest := site.GetPage (printf "%s/number-desc" $categoryPath) }}
+  {{ $numbered := slice }}
+  {{ $unnumbered := slice }}
+  {{ range $posts.ByTitle }}
+    {{ if .Params.blogOrder }}
+      {{ $numbered = $numbered | append . }}
+    {{ else }}
+      {{ $unnumbered = $unnumbered | append . }}
+    {{ end }}
+  {{ end }}
+  {{ $direction := cond $descending "desc" "asc" }}
+  {{ $numbered = sort $numbered "Params.blogOrder" $direction }}
+  {{ $paginator := .Paginate ($numbered | append $unnumbered) 8 }}
+  <div class="blog-posts-heading">
+    <nav class="blog-sort blog-categories" aria-label="文章分类">
+      {{ $allPath := cond $descending "/blog/number-desc" "/blog" }}
+      {{ $all := site.GetPage $allPath }}
+      <a href="{{ $all.RelPermalink }}"{{ if not $category }} aria-current="true"{{ end }}>全部</a>
+      {{ range site.Data.blog_categories.items }}
+        {{ $path := printf "/blog/%s" .id }}
+        {{ if $descending }}{{ $path = printf "%s/number-desc" $path }}{{ end }}
+        {{ $destination := site.GetPage $path }}
+        <a href="{{ $destination.RelPermalink }}"{{ if eq .id $category }} aria-current="true"{{ end }}>{{ .label }}</a>
+      {{ end }}
+    </nav>
+    <nav class="blog-sort" aria-label="按时间排序">
+      <a href="{{ $earliest.RelPermalink }}"{{ if not $descending }} aria-current="true"{{ end }}>最早优先</a>
+      <a href="{{ $latest.RelPermalink }}"{{ if $descending }} aria-current="true"{{ end }}>最新优先</a>
+    </nav>
+  </div>
+  <div class="blog-card-grid">
+    {{ range $paginator.Pages }}
+      {{ partial "blog-card" (dict "page" . "hideCategory" $category) }}
+    {{ else }}
+      <p>日志即将启航。</p>
+    {{ end }}
+  </div>
   {{ if gt $paginator.TotalPages 1 }}
-  <nav class="blog-pagination" aria-label="博客分页">
-    {{ with $paginator.Prev }}<a href="{{ .URL }}">← 上一页</a>{{ end }}
-    <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
-    {{ with $paginator.Next }}<a href="{{ .URL }}">下一页 →</a>{{ end }}
+  <nav class="blog-pagination" aria-label="博客分页" data-blog-page="{{ $paginator.PageNumber }}" data-blog-start="{{ $paginator.First.URL }}">
+    {{ with $paginator.Prev }}<a href="{{ .URL }}?manual=1">← 上一页</a>{{ end }}
+    {{ with $paginator.Next }}<a href="{{ .URL }}?manual=1" data-blog-next>下一页 →</a>{{ end }}
   </nav>
+  <div class="blog-scroll-status" data-blog-status role="status"></div>
   {{ end }}
 </section>
 {{ end }}
