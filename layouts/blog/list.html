@@ -7,7 +7,9 @@
   {{ $posts := where $blog.RegularPages "Draft" false }}
   {{ if $category }}
     {{ $categoryPath = printf "/blog/%s" $category }}
-    {{ $posts = where $posts "Params.blogcategory" $category }}
+    {{ $legacy := where $posts "Params.blogcategory" $category }}
+    {{ $multiple := where $posts "Params.blogcategories" "intersect" (slice $category) }}
+    {{ $posts = union $legacy $multiple }}
   {{ end }}
   {{ $earliest := site.GetPage $categoryPath }}
   {{ $latest := site.GetPage (printf "%s/number-desc" $categoryPath) }}

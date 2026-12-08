@@ -14,8 +14,9 @@
       <div class="blog-card-meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
         {{ if not $hideCategory }}
-          {{ $id := .Params.blogCategory }}
-          {{ range where site.Data.blog_categories.items "id" $id }}<span>{{ .label }}</span>{{ end }}
+          {{ $ids := .Params.blogCategories | default (slice) }}
+          {{ with .Params.blogCategory }}{{ $ids = $ids | append . }}{{ end }}
+          {{ range where site.Data.blog_categories.items "id" "in" $ids }}<span>{{ .label }}</span>{{ end }}
         {{ end }}
       </div>
       <h2>{{ .Title }}</h2>

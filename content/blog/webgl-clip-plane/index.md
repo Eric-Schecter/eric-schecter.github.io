@@ -2,7 +2,7 @@
 title = "WebGL 刨切面渲染"
 date = "2023-07-01T07:12:00+08:00"
 description = "用 WebGL 实现模型裁剪、刨切面填充、图案和边框线。"
-blogCategory = "graphics"
+blogCategories = ["graphics", "work"]
 blogOrder = 1
 +++
 
@@ -216,7 +216,7 @@ void main(){
 ```
 
 ## 图案与边框线的绘制
-绘制图案以及区域边框的绘制，理想状态下是一次绘制所有内容，然而由于能力有限，边框线的绘制需要基于像素信息，使得图案的像素信息会影响边框线的绘制结果，因此需要拆分成两部分绘制——图案和边框线。
+绘制图案以及区域边框的绘制，边框线的绘制需要基于像素信息，使得图案的像素信息会影响边框线的绘制结果，因此需要拆分成两部分绘制——图案和边框线。
 
 基于之前的处理，我们已经获得需要绘制的作用区域，因此以下内容主要为shader的处理。
 
@@ -375,10 +375,4 @@ void main(){
 ## 参考：
 【1】[https://ogldev.org/www/tutorial40/tutorial40.html](https://ogldev.org/www/tutorial40/tutorial40.html)
 
-【2】[https://github.com/gkjohnson/three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh)
-
-【3】[http://www.it.hiof.no/~borres/j3d/math/plan/p-plan.html](http://www.it.hiof.no/~borres/j3d/math/plan/p-plan.html)
-
-【4】[http://kjwy.5any.com/gdsx22/content/ch01/gdsx070502.htm](http://kjwy.5any.com/gdsx22/content/ch01/gdsx070502.htm)
-
-【5】[https://prideout.net/clip-planes](https://prideout.net/clip-planes)
+【2】[https://prideout.net/clip-planes](https://prideout.net/clip-planes)
