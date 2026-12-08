@@ -1,0 +1,2 @@
+{{- $options := dict "output" "mathml" "displayMode" (default false (.Get "display")) -}}
+{{- transform.ToMath (strings.TrimSpace .Inner) $options -}}

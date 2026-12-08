@@ -3,7 +3,7 @@ title = "WebGL 刨切面渲染"
 date = "2023-07-01T07:12:00+08:00"
 description = "用 WebGL 实现模型裁剪、刨切面填充、图案和边框线。"
 blogCategories = ["graphics", "work"]
-blogOrder = 1
+blogOrder = 2
 +++
 
 ## 最终效果图：
