@@ -8,7 +8,7 @@
     {{ range $paginator.Pages }}
     <article class="article">
       <a href="{{ .RelPermalink }}">
-        <div class="article_thumb" style="background-image: url('{{ partial "func/getImage" . }}')"></div>
+        <div class="article_thumb" style="background-image: url('{{ partial "func/getImage" . }}'){{ if eq .Params.imageFit "contain" }}; background-size: contain; background-repeat: no-repeat{{ end }}"></div>
         <div class="article_meta">
           <h2>{{ .Title }}</h2>
           <p>{{ .Description }}</p>
