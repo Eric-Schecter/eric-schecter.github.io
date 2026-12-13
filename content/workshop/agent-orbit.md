@@ -3,7 +3,6 @@ date = '2026-12-13T00:00:00-05:00'
 title = 'Agent Orbit'
 description = 'A dashboard for following coding agent activity and replaying sessions.'
 image = '/images/agent-orbit.png'
-imageFit = 'contain'
 +++
 
 Agent Orbit visualizes coding agent activity by purpose. Follow delegations in the activity graph, scrub the timeline to revisit a session, or switch between events and token usage.

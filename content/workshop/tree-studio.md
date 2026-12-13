@@ -3,7 +3,6 @@ date = '2026-12-12T00:00:00-05:00'
 title = 'Tree Studio'
 description = 'A procedural tree generator with growth and wind controls, powered by Nova Render.'
 image = '/images/tree-studio-app.jpg'
-imageFit = 'contain'
 
 +++
 
