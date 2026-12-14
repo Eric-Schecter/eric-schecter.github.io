@@ -1,0 +1,42 @@
+<svg id="font-workflow" viewBox="0 0 420 786" role="img" aria-labelledby="workflow-title"
+     style="display:block;width:100%;max-width:420px;height:auto;margin:2rem auto;user-select:text">
+  <title id="workflow-title">TTF 字体与 SVG 图形转换为字形映射 JSON 并渲染的流程</title>
+  <defs>
+    <marker id="font-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path fill="currentColor" d="M0 0 10 5 0 10 2 5Z"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".8">
+    <rect x="140" y="4" width="140" height="56" rx="28"/>
+    <rect x="5" y="118" width="156" height="72"/>
+    <rect x="259" y="118" width="156" height="96"/>
+    <rect x="259" y="268" width="156" height="72"/>
+    <rect x="5" y="382" width="156" height="72"/>
+    <rect x="5" y="500" width="156" height="72"/>
+    <rect x="5" y="624" width="156" height="56"/>
+    <rect x="5" y="726" width="156" height="56" rx="28"/>
+    <path d="M210 60V89"/>
+    <g marker-end="url(#font-arrow)">
+      <path d="M210 89H83V116"/>
+      <path d="M210 89H337V116"/>
+      <path d="M337 214V266"/>
+      <path d="M83 190V380"/>
+      <path d="M337 340V418H163"/>
+      <path d="M83 454V498"/>
+      <path d="M83 572V622"/>
+      <path d="M83 680V724"/>
+    </g>
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="17">
+    <text x="210" y="38">开始</text>
+    <text x="83" y="147">facetype.js<tspan x="83" dy="26">转换 ttf 文件</tspan></text>
+    <text x="337" y="146">nodejs 借助<tspan x="337" dy="26">svgloader</tspan><tspan x="337" dy="26">离线解析 svg</tspan></text>
+    <text x="337" y="297">提取字形信息，<tspan x="337" dy="26">数据转换</tspan></text>
+    <text x="50" y="291">生成</text>
+    <text x="370" y="393">添加</text>
+    <text x="83" y="411">字形映射的<tspan x="83" dy="26">json 文件</tspan></text>
+    <text x="83" y="529">剔除内容<tspan x="83" dy="26">以减少空间</tspan></text>
+    <text x="83" y="658">渲染字形</text>
+    <text x="83" y="760">结束</text>
+  </g>
+</svg>
