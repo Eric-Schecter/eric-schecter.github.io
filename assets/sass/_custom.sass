@@ -499,6 +499,10 @@ body:has(.workshop-page, .workshop-detail) .nautical-background
   margin: 0 auto
   padding: 8.5rem 32px 5rem
 
+@media (scripting: none)
+  .games-grid > noscript
+    display: contents
+
 .games-grid
   display: grid
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))

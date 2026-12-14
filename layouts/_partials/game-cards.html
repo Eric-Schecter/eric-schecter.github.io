@@ -1,0 +1,9 @@
+{{ range . }}
+    <a class="game-card" href="{{ .url }}" aria-label="Play {{ .name }}">
+      <div class="game-cover">
+        <img loading="lazy" src="{{ .image | relURL }}" alt="{{ .name }} cover art" width="1672" height="941" decoding="async" />
+        <span class="game-play" aria-hidden="true">Play ↗</span>
+      </div>
+      <h2>{{ .name }}</h2>
+    </a>
+{{ end }}

@@ -1,15 +1,15 @@
 {{ define "main" }}
-<section class="games-page" aria-label="Games">
-  <div class="games-grid">
-    {{ range site.Data.games.games }}
-    <a class="game-card" href="{{ .url }}" aria-label="Play {{ .name }}">
-      <div class="game-cover">
-        <img src="{{ .image | relURL }}" alt="{{ .name }} cover art" width="1672" height="941" decoding="async" />
-        <span class="game-play" aria-hidden="true">Play ↗</span>
-      </div>
-      <h2>{{ .name }}</h2>
-    </a>
+<section class="games-page" aria-label="Games" data-scroll-list>
+  <div class="games-grid" data-scroll-grid>
+    {{ partial "game-cards" (first 8 site.Data.games.games) }}
+    {{ with after 8 site.Data.games.games }}
+      {{ $rest := . }}
+      {{ range seq 0 8 (sub (len $rest) 1) }}
+        <template data-batch>{{ partial "game-cards" (first 8 (after . $rest)) }}</template>
+      {{ end }}
+      <noscript>{{ partial "game-cards" . }}</noscript>
     {{ end }}
   </div>
+  <div class="blog-scroll-status" data-blog-status role="status"></div>
 </section>
 {{ end }}

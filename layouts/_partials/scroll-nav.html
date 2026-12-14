@@ -1,0 +1,7 @@
+{{ if gt .TotalPages 1 }}
+<nav class="blog-pagination" aria-label="Pagination" data-blog-page="{{ .PageNumber }}" data-blog-start="{{ .First.URL }}">
+  {{ with .Prev }}<a href="{{ .URL }}?manual=1">← Previous</a>{{ end }}
+  {{ with .Next }}<a href="{{ .URL }}?manual=1" data-blog-next>Next →</a>{{ end }}
+</nav>
+<div class="blog-scroll-status" data-blog-status role="status"></div>
+{{ end }}
