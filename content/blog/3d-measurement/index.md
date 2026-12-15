@@ -1,6 +1,6 @@
 +++
 title = "3D 测量与尺寸标注"
-date = "2026-12-15T16:51:00+08:00"
+date = "2024-12-19T02:23:00+08:00"
 description = "从点、线、面的拾取出发，结合拓扑关系和视角选择标注平面，将六种几何组合归约为二维距离和角度计算。"
 blogCategories = ["work", "geometry"]
 blogOrder = 4
