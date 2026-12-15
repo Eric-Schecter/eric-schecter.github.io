@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1475.7616666666665 807.2399999999999" width="1475.7616666666665" height="807.2399999999999" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="432.22041666666655,76.9 432.22041666666655,109.9 79.87049999999999,109.9 79.87049999999999,470.74" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="432.22041666666655,76.9 432.22041666666655,109.9 237.2584999999999,109.9 237.2584999999999,288.94000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="432.22041666666655,76.9 432.22041666666655,109.9 432.22041666666655,109.9 432.22041666666655,142.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="432.22041666666655,76.9 432.22041666666655,109.9 724.3609166666666,109.9 724.3609166666666,142.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B5" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="432.22041666666655,76.9 432.22041666666655,109.9 1205.6766666666665,109.9 1205.6766666666665,142.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B1" data-to="P2P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="79.87049999999999,507.64 79.87049999999999,525.64 375.4221666666666,525.64 375.4221666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B2" data-to="P2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="237.2584999999999,325.84000000000003 237.2584999999999,373.84000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P2" data-to="P2P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="237.25849999999997,410.74 237.25849999999997,525.64 375.4221666666666,525.64 375.4221666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B3" data-to="J3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="432.22041666666655,179.8 432.22041666666655,227.80000000000007" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J3" data-to="D3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="平行" points="410.11375,338.33333333333337 410.11375,378.44 375.4221666666666,378.44 375.4221666666666,470.74" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D3" data-to="P2P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="375.4221666666666,507.64 375.4221666666666,525.64 375.4221666666666,525.64 375.4221666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J3" data-to="L2L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="不平行" points="454.32708333333323,338.33333333333337 454.32708333333323,378.44 489.0186666666666,378.44 489.0186666666666,531.64 802.0151666666666,531.64 802.0151666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B4" data-to="J4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="724.3609166666666,179.8 724.3609166666665,227.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J4" data-to="D4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="平行" points="702.25425,338.3333333333334 702.25425,378.44 603.6151666666666,378.44 603.6151666666666,470.74" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D4" data-to="P2P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="603.6151666666666,507.64 603.6151666666666,525.64 375.4221666666666,525.64 375.4221666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J4" data-to="L4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="不平行" points="746.4675833333333,338.3333333333332 746.4675833333333,378.44 845.1066666666666,378.44 845.1066666666666,470.74" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="L4" data-to="L2L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="845.1066666666666,507.64 845.1066666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B5" data-to="J5" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1205.6766666666665,179.8 1205.6766666666665,227.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J5" data-to="D5" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="平行" points="1183.57,338.3333333333334 1183.57,390.44 1085.4866666666665,390.44 1085.4866666666667,470.74" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D5" data-to="P2P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1085.4866666666665,507.64 1085.4866666666665,525.64 375.4221666666666,525.64 375.4221666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J5" data-to="L5" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="不平行" points="1227.7833333333333,338.3333333333332 1227.7833333333333,402.44 1325.8666666666666,402.44 1325.8666666666666,470.74" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="L5" data-to="L2L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1325.8666666666666,507.64 1325.8666666666666,531.64 888.1981666666666,531.64 888.1981666666666,543.64" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P2P" data-to="PRJ1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="375.4221666666666,580.54 375.4221666666665,628.54" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PRJ1" data-to="DIST" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="375.4221666666665,682.3399999999999 375.4221666666667,730.3399999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="L2L" data-to="PRJ2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="845.1066666666666,580.54 845.1066666666666,628.54" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PRJ2" data-to="ANG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="845.1066666666666,682.3399999999999 845.1066666666666,730.3399999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="J3" data-to="D3" data-label="平行">
+  <rect x="354.4221666666666" y="385.44" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="375.1271666666666" y="400.59" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">平行</text>
+</g>
+<g class="edge-label" data-from="J3" data-to="L2L" data-label="不平行">
+  <rect x="462.0186666666666" y="385.44" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="488.6636666666666" y="400.59" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">不平行</text>
+</g>
+<g class="edge-label" data-from="J4" data-to="D4" data-label="平行">
+  <rect x="582.6151666666666" y="385.44" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="603.3201666666666" y="400.59" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">平行</text>
+</g>
+<g class="edge-label" data-from="J4" data-to="L4" data-label="不平行">
+  <rect x="818.1066666666666" y="385.44" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="844.7516666666666" y="400.59" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">不平行</text>
+</g>
+<g class="edge-label" data-from="J5" data-to="D5" data-label="平行">
+  <rect x="1064.4866666666665" y="397.44" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1085.1916666666664" y="412.59" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">平行</text>
+</g>
+<g class="edge-label" data-from="J5" data-to="L5" data-label="不平行">
+  <rect x="1298.8666666666666" y="409.44" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1325.5116666666665" y="424.59" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">不平行</text>
+</g>
+<g class="node" data-id="A" data-label="双目标 3D 拾取" data-shape="rectangle">
+  <rect x="363.82141666666655" y="40" width="136.798" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="432.22041666666655" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">双目标 3D 拾取</text>
+</g>
+<g class="node" data-id="B1" data-label="点 - 点" data-shape="rectangle">
+  <rect x="40" y="470.74" width="79.741" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="79.87049999999999" y="489.19" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">点 - 点</text>
+</g>
+<g class="node" data-id="B2" data-label="点 - 线 / 点 - 面" data-shape="rectangle">
+  <rect x="174.41699999999992" y="288.94000000000005" width="125.68299999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="237.2584999999999" y="307.39000000000004" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">点 - 线 / 点 - 面</text>
+</g>
+<g class="node" data-id="B3" data-label="线 - 线" data-shape="rectangle">
+  <rect x="392.34991666666656" y="142.9" width="79.741" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="432.22041666666655" y="161.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">线 - 线</text>
+</g>
+<g class="node" data-id="B4" data-label="线 - 面" data-shape="rectangle">
+  <rect x="684.4904166666666" y="142.9" width="79.741" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="724.3609166666666" y="161.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">线 - 面</text>
+</g>
+<g class="node" data-id="B5" data-label="面 - 面" data-shape="rectangle">
+  <rect x="1165.8061666666665" y="142.9" width="79.741" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1205.6766666666665" y="161.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">面 - 面</text>
+</g>
+<g class="node" data-id="P2P" data-label="归约为 3D「点 - 点」" data-shape="rectangle">
+  <rect x="289.2391666666666" y="543.64" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="375.4221666666666" y="562.09" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">归约为 3D「点 - 点」</text>
+</g>
+<g class="node" data-id="P2" data-label="拾取点向线/面求垂足" data-shape="rectangle">
+  <rect x="147.74099999999999" y="373.84000000000003" width="179.03499999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="237.25849999999997" y="392.29" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">拾取点向线/面求垂足</text>
+</g>
+<g class="node" data-id="J3" data-label="是否平行?" data-shape="diamond">
+  <polygon points="432.2204166666666,227.8 498.5404166666666,294.12 432.2204166666666,360.44 365.9004166666666,294.12" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="432.2204166666666" y="294.12" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">是否平行?</text>
+</g>
+<g class="node" data-id="D3" data-label="textPos 投影至两线得垂足" data-shape="rectangle">
+  <rect x="271.8256666666666" y="470.74" width="207.19299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="375.4221666666666" y="489.19" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">textPos 投影至两线得垂足</text>
+</g>
+<g class="node" data-id="L2L" data-label="归约为 3D「线 - 线」" data-shape="rectangle">
+  <rect x="758.9236666666666" y="543.64" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="845.1066666666666" y="562.09" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">归约为 3D「线 - 线」</text>
+</g>
+<g class="node" data-id="J4" data-label="是否平行?" data-shape="diamond">
+  <polygon points="724.3609166666665,227.8 790.6809166666665,294.12 724.3609166666665,360.44 658.0409166666666,294.12" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="724.3609166666665" y="294.12" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">是否平行?</text>
+</g>
+<g class="node" data-id="D4" data-label="textPos 依次投影至线与面" data-shape="rectangle">
+  <rect x="500.0186666666666" y="470.74" width="207.19299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="603.6151666666666" y="489.19" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">textPos 依次投影至线与面</text>
+</g>
+<g class="node" data-id="L4" data-label="过线面交点取工作平面截线" data-shape="rectangle">
+  <rect x="735.2116666666666" y="470.74" width="219.78999999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="845.1066666666666" y="489.19" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">过线面交点取工作平面截线</text>
+</g>
+<g class="node" data-id="J5" data-label="是否平行?" data-shape="diamond">
+  <polygon points="1205.6766666666665,227.8 1271.9966666666664,294.12 1205.6766666666665,360.44 1139.3566666666666,294.12" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1205.6766666666665" y="294.12" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">是否平行?</text>
+</g>
+<g class="node" data-id="D5" data-label="面拾取点向另一面求垂足" data-shape="rectangle">
+  <rect x="983.0016666666666" y="470.74" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1085.4866666666665" y="489.19" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">面拾取点向另一面求垂足</text>
+</g>
+<g class="node" data-id="L5" data-label="面拾取点向两面交线作垂线" data-shape="rectangle">
+  <rect x="1215.9716666666666" y="470.74" width="219.78999999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1325.8666666666666" y="489.19" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">面拾取点向两面交线作垂线</text>
+</g>
+<g class="node" data-id="PRJ1" data-label="确定 2D 标注平面
+3D 点投影 → 2D 点" data-shape="rectangle">
+  <rect x="299.61316666666653" y="628.54" width="151.618" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="375.4221666666665" y="655.4399999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="375.4221666666665" dy="-3.9000000000000012">确定 2D 标注平面</tspan><tspan x="375.4221666666665" dy="16.900000000000002">3D 点投影 → 2D 点</tspan></text>
+</g>
+<g class="node" data-id="DIST" data-label="2D 距离测量" data-shape="rectangle">
+  <rect x="315.54466666666667" y="730.3399999999999" width="119.755" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="375.42216666666667" y="748.79" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">2D 距离测量</text>
+</g>
+<g class="node" data-id="PRJ2" data-label="投影至夹角 2D 平面
+3D 线投影 → 2D 线" data-shape="rectangle">
+  <rect x="761.8876666666665" y="628.54" width="166.438" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="845.1066666666666" y="655.4399999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="845.1066666666666" dy="-3.9000000000000012">投影至夹角 2D 平面</tspan><tspan x="845.1066666666666" dy="16.900000000000002">3D 线投影 → 2D 线</tspan></text>
+</g>
+<g class="node" data-id="ANG" data-label="2D 角度测量" data-shape="rectangle">
+  <rect x="785.2291666666665" y="730.3399999999999" width="119.755" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="845.1066666666666" y="748.79" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">2D 角度测量</text>
+</g>
+</svg>
