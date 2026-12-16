@@ -6,7 +6,7 @@ blogCategories = ["graphics", "work"]
 blogOrder = 2
 +++
 
-## 最终效果图：
+### 最终效果图：
 ![刨切面最终效果](cover.png)
 
 ## 背景说明
