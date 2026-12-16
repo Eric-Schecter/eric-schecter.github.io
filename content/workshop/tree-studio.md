@@ -1,5 +1,6 @@
 +++
 date = '2026-12-12T00:00:00-05:00'
+origin = "ai"
 title = 'Tree Studio'
 description = 'A procedural tree generator with growth and wind controls, powered by Nova Render.'
 image = '/images/tree-studio-app.jpg'

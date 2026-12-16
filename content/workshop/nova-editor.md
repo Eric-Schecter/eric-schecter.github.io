@@ -1,5 +1,6 @@
 +++
 date = '2026-11-22T00:00:00+08:00'
+origin = "ai"
 title = 'Nova Editor'
 description = 'A 3D scene editor for desktop and web, powered by Nova Render.'
 image = '/images/nova-editor.png'

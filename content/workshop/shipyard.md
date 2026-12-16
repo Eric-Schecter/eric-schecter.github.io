@@ -1,5 +1,6 @@
 +++
 date = '2026-12-05T00:00:00-05:00'
+origin = "ai"
 title = 'Shipyard'
 description = 'A procedural spacecraft generator powered by Open CASCADE and Nova Render.'
 image = '/images/shipyard-cover.png'

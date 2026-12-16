@@ -1,0 +1,13 @@
+{{ with . }}
+<span class="project-origin origin-{{ . }}">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {{ if eq . "ai" }}
+      <path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3Z" fill="currentColor" stroke="none"/>
+      <path d="M19 2v6m-3-3h6"/>
+    {{ else if eq . "human" }}
+      <path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-6 2zM14 6l4 4M4 16l4 4"/>
+    {{ end }}
+  </svg>
+  {{ if eq . "ai" }}AI{{ else }}Human{{ end }}
+</span>
+{{ end }}

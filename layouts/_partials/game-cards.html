@@ -1,6 +1,7 @@
 {{ range . }}
-    <a class="game-card" href="{{ .url }}" aria-label="Play {{ .name }}">
+    <a class="game-card" href="{{ .url }}" aria-label="Play {{ .name }} (AI)">
       <div class="game-cover">
+        {{ partial "project-origin" "ai" }}
         <img loading="lazy" src="{{ .image | relURL }}" alt="{{ .name }} cover art" width="1672" height="941" decoding="async" />
         <span class="game-play" aria-hidden="true">Play ↗</span>
       </div>

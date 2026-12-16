@@ -1,5 +1,6 @@
 +++
 date = '2026-10-25T00:00:00+08:00'
+origin = "ai"
 title = 'Forma — 3D Measure'
 description = 'A Godot-based prototype for 3D measurement and engineering annotations.'
 image = "/images/3d-measure.png"

@@ -8,6 +8,7 @@
     {{- end -}}
     <a href={{ $link }} {{ if $featured }} class=grid-reverse {{ end }}>
       <div class="article_thumb" style='background-image: url({{ $bg }})'>
+        {{ partial "project-origin" .Params.origin }}
         {{ with .Params.preview }}<img class="sailing-preview" data-src="{{ . | relURL }}" alt="" decoding="async">{{ end }}
       </div>
       <div class="article_meta {{ if $featured }} center_y {{ end }}">

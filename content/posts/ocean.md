@@ -1,6 +1,7 @@
 +++
 date = '2026-08-08T12:27:00+08:00'
 title = 'Ocean'
+origin = "human"
 image = "/images/ocean-2.png"
 preview = "images/previews/ocean-fleet-full.gif"
 +++

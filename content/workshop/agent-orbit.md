@@ -1,5 +1,6 @@
 +++
 date = '2026-12-13T00:00:00-05:00'
+origin = "ai"
 title = 'Agent Orbit'
 description = 'A dashboard for following coding agent activity and replaying sessions.'
 image = '/images/agent-orbit.png'

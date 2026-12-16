@@ -1,6 +1,7 @@
 +++
 date = '2026-05-03T22:15:01+08:00'
 title = 'Uncharted Waters 2'
+origin = "human"
 image = "/images/uncharted-waters-2-2.jpg"
 +++
 

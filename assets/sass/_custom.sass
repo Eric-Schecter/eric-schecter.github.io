@@ -784,3 +784,32 @@ html[data-mode="dim"] .blog-prose .highlight
 @media (prefers-color-scheme: dark)
   html:not([data-mode="lit"]) .blog-prose .highlight
     @include blog-code-dark
+
+.project-origin
+  position: absolute
+  top: 14px
+  left: 14px
+  z-index: 2
+  display: inline-flex
+  align-items: center
+  gap: 5px
+  padding: 6px 10px
+  border: 1px solid rgba(255,255,255,.25)
+  border-radius: 999px
+  background: rgba(13,29,38,.82)
+  color: #f7fbfa
+  font-size: 12px
+  line-height: 1
+  font-weight: 600
+  letter-spacing: .035em
+  pointer-events: none
+
+  svg
+    display: block
+    margin: 0
+
+  &.origin-ai svg
+    color: #88f3dc
+
+  &.origin-human svg
+    color: #ffda94

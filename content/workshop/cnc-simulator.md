@@ -1,5 +1,6 @@
 +++
 date = '2026-10-26T00:00:00+08:00'
+origin = "ai"
 title = 'Little Mill — CNC Simulator'
 description = 'A Godot-based manufacturing demo for toolpath planning and simulated machining.'
 image = "/images/cnc-simulator.png"
