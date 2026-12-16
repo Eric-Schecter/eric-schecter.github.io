@@ -3,6 +3,7 @@
 {{ $paginator := .Paginate (after 1 $pages) 2 }}
 <div class="wrap pt-2 mt-2" data-scroll-list>
   {{ if eq $paginator.PageNumber 1 }}
+    {{ partial "origin-filter" (dict "items" $pages "field" "Params.origin") }}
     {{ range first 1 $pages }}
       {{ partial "sailing-card" (dict "page" . "featured" true) }}
     {{ end }}

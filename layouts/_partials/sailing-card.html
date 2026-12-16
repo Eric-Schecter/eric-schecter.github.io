@@ -1,7 +1,7 @@
 {{ $featured := .featured }}
 {{ with .page }}
   {{ $bg := partial "func/getImage" . }}
-  <article class="article mb-2{{ if .Params.preview }} has-sailing-preview{{ end }}">
+  <article data-origin="{{ .Params.origin }}" class="article mb-2{{ if .Params.preview }} has-sailing-preview{{ end }}">
     {{- $link := .Permalink -}}
     {{- if .Params.link -}}
       {{- $link = .Params.link -}}

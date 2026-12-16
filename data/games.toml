@@ -1,64 +1,77 @@
 [[games]]
+origin = "ai"
 name = "Strawboat"
 image = "images/games/strawboat.png"
 url = "https://eric-schecter.github.io/straw-boat/"
 
 [[games]]
+origin = "ai"
 name = "Sailshot"
 image = "images/games/sailshot.png"
 url = "https://eric-schecter.github.io/sail-shot/"
 
 [[games]]
+origin = "ai"
 name = "Little Harbor"
 image = "images/games/little-harbor.png"
 url = "https://eric-schecter.github.io/little-harbor/"
 
 [[games]]
+origin = "ai"
 name = "Mistbound"
 image = "images/games/mistbound.png"
 url = "https://eric-schecter.github.io/mistbound/"
 
 [[games]]
+origin = "ai"
 name = "Bubble Regatta"
 image = "images/games/bubble-regatta.png"
 url = "https://eric-schecter.github.io/bubble-regatta/"
 
 [[games]]
+origin = "ai"
 name = "Swell & Stow"
 image = "images/games/swell-stow.png"
 url = "https://eric-schecter.github.io/swell-stow/"
 
 [[games]]
+origin = "ai"
 name = "Corsair Tides"
 image = "images/games/corsair-tides.png"
 url = "https://eric-schecter.github.io/corsair-tides/"
 
 [[games]]
+origin = "ai"
 name = "Bullet Storm"
 image = "images/games/bullet-storm.png"
 url = "https://eric-schecter.github.io/bullet-storm/"
 
 [[games]]
+origin = "ai"
 name = "Kingdoms · The Last Stand"
 image = "images/games/kingdoms.webp"
 url = "https://eric-schecter.github.io/kingdoms/"
 
 [[games]]
+origin = "ai"
 name = "Little Knights"
 image = "images/games/little-knights.png"
 url = "https://eric-schecter.github.io/little-knights/"
 
 [[games]]
+origin = "ai"
 name = "Valley Chronicle"
 image = "images/games/valley-chronicle.png"
 url = "https://eric-schecter.github.io/valley-chronicle/"
 
 [[games]]
+origin = "ai"
 name = "Song Beyond the Mist"
 image = "images/games/song-beyond-the-mist.png"
 url = "https://eric-schecter.github.io/song-beyond-the-mist/"
 
 [[games]]
+origin = "ai"
 name = "Lunaria"
 image = "images/games/lunaria.png"
 url = "https://eric-schecter.github.io/lunaria/"

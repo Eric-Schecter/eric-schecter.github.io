@@ -13,14 +13,28 @@ function initializeListScroll() {
     const batch = batches.shift();
     batch.replaceWith(batch.content);
   };
-  if (!('IntersectionObserver' in window)) {
+  const filter = list.querySelector('.origin-filter');
+  const pagination = list.querySelector('.blog-pagination');
+  const manual = new URL(location.href).searchParams.has('manual');
+  const canObserve = 'IntersectionObserver' in window;
+  if (filter && (!pagination || (canObserve && !manual))) {
+    filter.hidden = false;
+    filter.onclick = event => {
+      const button = event.target.closest('button[data-filter]');
+      if (!button || button.disabled) return;
+      list.dataset.filter = button.dataset.filter;
+      for (const option of filter.querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+    };
+  }
+  if (!canObserve) {
     while (batches.length) appendBatch();
     return;
   }
   const isBlog = list.hasAttribute('data-blog-scroll');
 
-  const pagination = list.querySelector('.blog-pagination');
-  if (!batches.length && (!pagination || new URL(location.href).searchParams.has('manual'))) return;
+  if (!batches.length && (!pagination || manual)) return;
   if (Number(pagination?.dataset.blogPage) > 1) {
     location.replace(pagination.dataset.blogStart);
     return;

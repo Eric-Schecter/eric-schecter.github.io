@@ -1,0 +1,14 @@
+{{ $origins := .items }}
+{{ $field := .field }}
+<div class="origin-filter" role="group" aria-label="Filter by project origin" hidden>
+  {{ range slice "All" "AI" "Human" }}
+    {{ $key := lower . }}
+    {{ $count := len $origins }}
+    {{ if ne $key "all" }}
+      {{ $count = len (where $origins $field $key) }}
+    {{ end }}
+    <button type="button" data-filter="{{ $key }}" aria-pressed="{{ eq $key "all" }}"{{ if not $count }} disabled{{ end }}>
+      {{ . }} <span>{{ $count }}</span>
+    </button>
+  {{ end }}
+</div>

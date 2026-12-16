@@ -813,3 +813,48 @@ html[data-mode="dim"] .blog-prose .highlight
 
   &.origin-human svg
     color: #ffda94
+
+// Filtering also applies to cards appended by the scroll observer.
+[data-scroll-list][data-filter="ai"] [data-origin]:not([data-origin="ai"]),
+[data-scroll-list][data-filter="human"] [data-origin]:not([data-origin="human"])
+  display: none
+
+.origin-filter:not([hidden])
+  display: flex
+  gap: 2px
+  width: fit-content
+  max-width: 100%
+  margin: 0 0 1.5rem
+  padding: 3px
+  border: 1px solid color-mix(in srgb, var(--chart-route) 24%, transparent)
+  border-radius: 24px
+  background: var(--card-surface)
+
+  button
+    display: inline-flex
+    align-items: center
+    gap: 4px
+    border: 0
+    border-radius: 20px
+    padding: 5px clamp(8px, 1.5vw, 12px)
+    background: transparent
+    color: var(--text)
+    font: inherit
+    font-size: 12px
+    font-weight: 600
+    cursor: pointer
+
+    span
+      font-size: 11px
+      opacity: .75
+
+    &:hover:not(:disabled):not([aria-pressed="true"]), &:focus-visible:not([aria-pressed="true"])
+      background: color-mix(in srgb, var(--chart-route) 14%, transparent)
+
+    &[aria-pressed="true"]
+      background: var(--chart-route)
+      color: var(--chart-paper)
+
+    &:disabled
+      opacity: .45
+      cursor: default

@@ -4,9 +4,12 @@
     <p>{{ .Description }}</p>
   </header>
   {{ $paginator := .Paginate .RegularPages.ByDate.Reverse 4 }}
+  {{ if eq $paginator.PageNumber 1 }}
+    {{ partial "origin-filter" (dict "items" .RegularPages "field" "Params.origin") }}
+  {{ end }}
   <div class="workshop-grid" data-scroll-grid>
     {{ range $paginator.Pages }}
-    <article class="article">
+    <article data-origin="{{ .Params.origin }}" class="article">
       <a href="{{ .RelPermalink }}">
         <div class="article_thumb" style="background-image: url('{{ partial "func/getImage" . }}'){{ if eq .Params.imageFit "contain" }}; background-size: contain; background-repeat: no-repeat{{ end }}">
           {{ partial "project-origin" .Params.origin }}

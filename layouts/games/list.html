@@ -1,5 +1,6 @@
 {{ define "main" }}
 <section class="games-page" aria-label="Games" data-scroll-list>
+  {{ partial "origin-filter" (dict "items" site.Data.games.games "field" "origin") }}
   <div class="games-grid" data-scroll-grid>
     {{ partial "game-cards" (first 8 site.Data.games.games) }}
     {{ with after 8 site.Data.games.games }}
