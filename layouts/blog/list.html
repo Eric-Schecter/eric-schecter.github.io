@@ -37,9 +37,13 @@
         <a href="{{ $destination.RelPermalink }}"{{ if eq .id $category }} aria-current="true"{{ end }}>{{ .label }}</a>
       {{ end }}
     </nav>
-    <nav class="blog-sort" aria-label="按时间排序">
-      <a href="{{ $earliest.RelPermalink }}"{{ if not $descending }} aria-current="true"{{ end }}>最早优先</a>
-      <a href="{{ $latest.RelPermalink }}"{{ if $descending }} aria-current="true"{{ end }}>最新优先</a>
+    <nav class="blog-sort blog-order" aria-label="按时间排序">
+      {{ $target := cond $descending $earliest $latest }}
+      {{ $current := cond $descending "降序" "升序" }}
+      {{ $action := cond $descending "切换为时间升序" "切换为时间降序" }}
+      <a href="{{ $target.RelPermalink }}" title="{{ $action }}" aria-label="时间{{ $current }}，{{ $action }}">
+        时间<span aria-hidden="true">{{ if $descending }}↓{{ else }}↑{{ end }}</span>
+      </a>
     </nav>
   </div>
   <div class="blog-card-grid">
