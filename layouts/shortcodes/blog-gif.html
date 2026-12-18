@@ -1,0 +1,3 @@
+{{- with .Page.Resources.Get (.Get 0) -}}
+<p><img src="{{ .RelPermalink }}" alt="{{ $.Get 1 }}" width="{{ $.Get 2 }}" height="{{ $.Get 3 }}" loading="lazy" decoding="async"></p>
+{{- end -}}

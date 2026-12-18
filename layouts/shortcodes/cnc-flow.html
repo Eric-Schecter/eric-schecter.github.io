@@ -1,0 +1,59 @@
+<svg id="cnc-flow" class="cnc-flow" viewBox="0 0 420 1060" role="img" aria-labelledby="cnc-title cnc-desc"
+     style="scroll-margin-top:90px;display:block;width:100%;max-width:470px;height:auto;margin:2rem auto">
+  <title id="cnc-title">切削仿真动画循环</title>
+  <desc id="cnc-desc">毛坯转换后，循环检查仿真是否结束。切削体包围盒与毛坯相交时，合并切削体，切削并简化结果，再转换为 threejs 几何信息。跨刀轨且发生过真实切削时更新毛坯几何与包围盒信息。</desc>
+  <defs>
+    <marker id="cnc-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g stroke-width="1.6" stroke-linejoin="round">
+    <g fill="var(--card-surface)" stroke="currentColor" stroke-opacity=".55">
+      <rect x="106" y="72" width="164" height="60" rx="5"/>
+      <rect x="106" y="286" width="164" height="60" rx="5"/>
+      <rect x="106" y="512" width="164" height="60" rx="5"/>
+      <rect x="106" y="600" width="164" height="60" rx="5"/>
+      <rect x="106" y="688" width="164" height="44" rx="5"/>
+      <rect x="106" y="760" width="164" height="60" rx="5"/>
+      <rect x="106" y="970" width="164" height="60" rx="5"/>
+    </g>
+    <g fill="var(--chart-route)" fill-opacity=".09" stroke="var(--chart-route)">
+      <rect x="134" y="4" width="108" height="40" rx="20"/>
+      <rect x="4" y="182" width="66" height="40" rx="20"/>
+      <path d="M188 160 280 202 188 244 96 202Z"/>
+      <path d="M188 374 288 424 188 474 88 424Z"/>
+      <path d="M188 850 326 900 188 950 50 900Z"/>
+    </g>
+    <g fill="none" stroke="currentColor" opacity=".78" marker-end="url(#cnc-arrow)">
+      <path d="M188 44V70"/><path d="M188 132V158"/>
+      <path d="M96 202H72"/><path d="M188 244V284"/>
+      <path d="M188 346V372"/><path d="M188 474V510"/>
+      <path d="M188 572V598"/><path d="M188 660V686"/>
+      <path d="M188 732V758"/><path d="M188 820V848"/>
+      <path d="M288 424H328V835H190"/>
+      <path d="M188 950V968"/>
+      <path d="M326 900H382"/>
+      <path d="M188 1030V1052H384V202H282"/>
+    </g>
+  </g>
+  <g text-anchor="middle" fill="currentColor" font-size="17">
+    <text x="188" y="30">开始</text>
+    <text x="188" y="96">毛坯threejs几何<tspan x="188" dy="23">转manifold</tspan></text>
+    <text x="188" y="208">仿真是否结束</text>
+    <text x="37" y="208">结束</text>
+    <text x="188" y="310">计算切削体<tspan x="188" dy="23">包围盒</tspan></text>
+    <text x="188" y="418">包围盒是否<tspan x="188" dy="23">与毛坯有交集</tspan></text>
+    <text x="188" y="536">对切削体<tspan x="188" dy="23">进行合并</tspan></text>
+    <text x="188" y="624">切削体与毛坯<tspan x="188" dy="23">进行切削</tspan></text>
+    <text x="188" y="716">切削结果简化</text>
+    <text x="188" y="784">manifold转<tspan x="188" dy="23">threejs几何信息</tspan></text>
+    <text x="188" y="894">是否跨刀轨，同时<tspan x="188" dy="23">有发生过真实切削</tspan></text>
+    <text x="188" y="994">更新毛坯<tspan x="188" dy="23">几何与包围盒信息</tspan></text>
+    <g font-size="16" font-weight="600" fill="var(--chart-route)">
+      <text x="83" y="191">是</text><text x="171" y="269">否</text>
+      <text x="171" y="498">是</text><text x="307" y="413">否</text>
+      <text x="164" y="965">是</text><text x="354" y="890">否</text>
+      <text x="402" y="548" style="writing-mode:vertical-rl;letter-spacing:3px">动画循环</text>
+    </g>
+  </g>
+</svg>
