@@ -1,9 +1,9 @@
 +++
 title = "Web 端 CNC 3D 切削仿真：布尔运算与扫掠体"
-date = "2026-12-18T13:37:00+08:00"
+date = "2026-06-22T01:30:00+08:00"
 description = "对比 OCCT、three-bvh-csg 和 Manifold，演示如何用扫掠体连续除料，并按刀路分段更新毛坯。"
 blogCategories = ["work", "geometry", "rendering"]
-blogOrder = 33
+blogOrder = 31.5
 +++
 
 ### 背景介绍
