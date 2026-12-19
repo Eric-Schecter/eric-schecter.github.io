@@ -1,0 +1,118 @@
+{{ if eq (.Get 0) "paper" }}
+<div style="overflow-x:auto;margin:2rem auto" tabindex="0" role="region" aria-label="Paper2D 制作流程">
+<svg viewBox="0 0 240 540" style="display:block;width:100%;max-width:240px;min-width:206px;margin:auto;height:auto" role="img" aria-label="Paper2D 制作流程" font-size="16" text-anchor="middle" fill="currentColor">
+<defs><marker id="arrow-paper" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+<g transform="translate(120 40)"><rect x="-72" y="-30" width="144" height="60" rx="30" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">开始</text>
+</g>
+<path d="M120 70v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-paper)"/>
+<g transform="translate(120 132)"><rect x="-98" y="-30" width="196" height="60" rx="3" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">导入图集 PNG</text>
+</g>
+<path d="M120 162v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-paper)"/>
+<g transform="translate(120 224)"><rect x="-98" y="-30" width="196" height="60" rx="3" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">生成 Tile Set</text>
+</g>
+<path d="M120 254v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-paper)"/>
+<g transform="translate(120 316)"><rect x="-98" y="-30" width="196" height="60" rx="3" stroke="#d8a331" stroke-opacity=".65" fill="#eaae29" fill-opacity="0.35"/>
+<text y="6">创建 Tile Map</text>
+</g>
+<path d="M120 346v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-paper)"/>
+<g transform="translate(120 408)"><rect x="-98" y="-30" width="196" height="60" rx="3" stroke="#d8a331" stroke-opacity=".65" fill="#eaae29" fill-opacity="0.35"/>
+<text y="6">物理碰撞设置</text>
+</g>
+<path d="M120 438v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-paper)"/>
+<g transform="translate(120 500)"><rect x="-72" y="-30" width="144" height="60" rx="30" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">结束</text>
+</g>
+</svg></div>
+{{ else if eq (.Get 0) "data" }}
+<div style="overflow-x:auto;margin:2rem auto" tabindex="0" role="region" aria-label="离线烘焙与局部窗口的碰撞和渲染流程">
+<svg viewBox="0 0 480 586" style="display:block;width:100%;max-width:480px;min-width:412px;margin:auto;height:auto" role="img" aria-label="离线烘焙与局部窗口的碰撞和渲染流程" font-size="16" text-anchor="middle" fill="currentColor">
+<defs><marker id="arrow-data" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+<g transform="translate(240 40)"><rect x="-62" y="-30" width="124" height="60" rx="30" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">开始</text>
+</g>
+<g transform="translate(240 132)"><rect x="-105" y="-30" width="210" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">离线烘焙数据</text>
+<text y="17">CSV/JSON → DataAsset</text>
+</g>
+<g transform="translate(240 224)"><rect x="-125" y="-30" width="250" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">切局部窗口</text>
+<text y="17">按角色坐标切出周边地图</text>
+</g>
+<text x="110" y="279">碰撞</text><text x="370" y="279">渲染</text>
+<g transform="translate(110 346)"><rect x="-102" y="-30" width="204" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">根据人物周边</text>
+<text y="17">TileID 判断碰撞</text>
+</g>
+<g transform="translate(370 346)"><rect x="-102" y="-30" width="204" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">上传 TileID 纹理</text>
+<text y="17">到渲染材质</text>
+</g>
+<g transform="translate(370 438)"><rect x="-102" y="-30" width="204" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">根据 TileID 采样渲染</text>
+</g>
+<g transform="translate(240 546)"><rect x="-62" y="-30" width="124" height="60" rx="30" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">结束</text>
+</g>
+<path d="M240 70v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-data)"/>
+<path d="M240 162v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-data)"/>
+<path d="M240 254V288H110V316" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-data)"/>
+<path d="M240 288H370V316" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-data)"/>
+<path d="M370 376v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-data)"/>
+<path d="M110 376V492H370V468 M240 492V516" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-data)"/>
+</svg></div>
+{{ else if eq (.Get 0) "sampling" }}
+<div style="overflow-x:auto;margin:2rem auto" tabindex="0" role="region" aria-label="从平面像素 UV 到最终像素颜色的采样流程">
+<svg viewBox="0 0 760 856" style="display:block;width:100%;max-width:760px;min-width:653px;margin:auto;height:auto" role="img" aria-label="从平面像素 UV 到最终像素颜色的采样流程" font-size="16" text-anchor="middle" fill="currentColor">
+<defs><marker id="arrow-sampling" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+<g transform="translate(380 40)"><rect x="-100" y="-30" width="200" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">平面像素 UV (0~1)</text>
+</g>
+<g transform="translate(380 132)"><rect x="-165" y="-30" width="330" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">1. 乘以窗口格数 (40×24)，拆成两份</text>
+</g>
+<g transform="translate(186 240)"><rect x="-152" y="-30" width="304" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">整数部分：当前属于窗口哪一格</text>
+</g>
+<g transform="translate(186 332)"><rect x="-152" y="-30" width="304" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">2. 第一次查表：点采样 RT_TileID</text>
+<text y="17">(关 sRGB / 禁 Mipmap)</text>
+</g>
+<g transform="translate(186 424)"><rect x="-120" y="-30" width="240" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">拿到图块编号 TileID</text>
+</g>
+<g transform="translate(570 424)"><rect x="-185" y="-30" width="370" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">小数部分：当前像素在这 1 格内的相对位置 (0~1)</text>
+</g>
+<g transform="translate(186 516)"><rect x="-175" y="-30" width="350" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">3. 算出该图块在图集中的左上角起点</text>
+<text y="17">起点 UV = (列 / 总列数, 行 / 总行数)</text>
+</g>
+<g transform="translate(570 516)"><rect x="-185" y="-30" width="370" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">4. 把格内相对位置按图集格数等比缩小</text>
+<text y="17">格内偏移 UV = (小数X / 总列数, 小数Y / 总行数)</text>
+</g>
+<g transform="translate(380 626)"><rect x="-188" y="-30" width="375" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="-5">5. 相加得到最终图集 UV</text>
+<text y="17">最终 UV = 图块起点 UV + 格内偏移 UV</text>
+</g>
+<g transform="translate(380 724)"><rect x="-235" y="-30" width="470" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">6. 第二次查表：点采样图集 PNG</text>
+</g>
+<path d="M380 70v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M380 162V186H186V210" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M380 186H570V394" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M186 270v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M186 362v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M186 454v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M570 454v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M186 546V570H570V546 M380 570V596" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M380 656V694" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<path d="M380 754v32" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-sampling)"/>
+<g transform="translate(380 816)"><rect x="-105" y="-30" width="210" height="60" rx="4" stroke="currentColor" stroke-opacity=".65" fill="currentColor" fill-opacity="0.045"/>
+<text y="6">输出最终像素颜色</text>
+</g>
+</svg></div>
+{{ end }}
