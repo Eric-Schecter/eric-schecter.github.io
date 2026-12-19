@@ -1,8 +1,4 @@
 [[items]]
-id = "graphics"
-label = "图形学"
-
-[[items]]
 id = "engine"
 label = "渲染引擎"
 
