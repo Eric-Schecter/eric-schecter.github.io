@@ -1,0 +1,88 @@
+{{ $mode := .Get 0 }}
+{{ if in (slice "worker" "mesh") $mode }}
+<div role="region" tabindex="0" aria-label="切削流程图，可横向滚动" style="overflow-x:auto;margin:2rem auto">
+  <svg viewBox="0 0 560 742" role="img" aria-labelledby="cnc-{{ $mode }}-title"
+       style="display:block;width:100%;min-width:452px;max-width:560px;height:auto;margin:auto"
+       fill="currentColor" font-size="16" text-anchor="middle">
+    <title id="cnc-{{ $mode }}-title">{{ if eq $mode "worker" }}Worker 预计算与主线程动画循环{{ else }}Manifold 布尔运算与网格重建{{ end }}</title>
+    <defs>
+      <marker id="cnc-{{ $mode }}-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 10 5 0 10Z"/>
+      </marker>
+    </defs>
+    {{ if eq $mode "worker" }}
+    <g stroke="currentColor" stroke-opacity=".62" stroke-width="1.5" fill="var(--card-surface)">
+      <rect x="218" y="8" width="124" height="48" rx="24"/>
+      <rect x="198" y="94" width="164" height="64" rx="5"/>
+      <rect x="6" y="304" width="150" height="64" rx="5"/>
+      <rect x="6" y="440" width="150" height="56" rx="5"/>
+      <path d="M280 264 364 306 280 348 196 306Z"/>
+      <rect x="208" y="384" width="144" height="64" rx="5"/>
+      <path d="M280 488 356 526 280 564 204 526Z"/>
+      <rect x="208" y="612" width="144" height="52" rx="5"/>
+      <rect x="114" y="686" width="124" height="48" rx="24"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cnc-worker-arrow)">
+      <path d="M280 56V94"/>
+      <path d="M280 158V264"/>
+      <path d="M280 220H81V304"/>
+      <path d="M81 368V440"/>
+      <path d="M196 306H176V686"/>
+      <path d="M280 348V384"/>
+      <path d="M280 448V488"/>
+      <path d="M280 564V612"/>
+      <path d="M356 526H444V188H280"/>
+      <path d="M352 638H444V526"/>
+    </g>
+    <text x="280" y="38">开始</text>
+    <text x="280" y="121">基于当前速度<tspan x="280" dy="22">预先计算采样点</tspan></text>
+    <text x="81" y="210">计算</text>
+    <text x="81" y="331">分发采样点给<tspan x="81" dy="22">Worker 计算切削</tspan></text>
+    <text x="81" y="474">存储切削结果</text>
+    <text x="316" y="248">渲染</text>
+    <text x="280" y="312">动画是否结束</text>
+    <text x="176" y="293">是</text><text x="302" y="371">否</text>
+    <text x="280" y="411">提取下一帧<tspan x="280" dy="22">切削结果</tspan></text>
+    <text x="280" y="532">有结果</text>
+    <text x="380" y="514">否</text><text x="302" y="594">是</text>
+    <text x="280" y="644">渲染</text>
+    <text x="498" y="392">动画循环</text>
+    <text x="176" y="716">结束</text>
+    {{ else }}
+    <g stroke="currentColor" stroke-opacity=".62" stroke-width="1.5" fill="var(--card-surface)">
+      <rect x="66" y="8" width="124" height="48" rx="24"/>
+      <rect x="48" y="110" width="160" height="68" rx="5" fill="#50b47c" fill-opacity=".24"/>
+      <rect x="48" y="230" width="160" height="54" rx="5" fill="#50b47c" fill-opacity=".24"/>
+      <rect x="24" y="342" width="208" height="86" rx="5" fill="#e9ad36" fill-opacity=".26"/>
+      <rect x="8" y="486" width="240" height="140" rx="5" fill="#e9ad36" fill-opacity=".26"/>
+      <rect x="66" y="686" width="124" height="48" rx="24"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cnc-mesh-arrow)">
+      <path d="M128 56V110"/><path d="M128 178V230"/><path d="M128 284V342"/>
+      <path d="M128 428V486"/><path d="M128 626V686"/>
+    </g>
+    <path d="M260 385q10 0 10 16v53q0 16 10 16-10 0-10 16v54q0 16-10 16" stroke="currentColor" fill="none" stroke-width="1.6"/>
+    <text x="128" y="38">开始</text>
+    <text x="128" y="139">BVH 找到<tspan x="128" dy="22">局部相交面</tspan></text>
+    <text x="128" y="263">布尔运算</text>
+    <text x="128" y="379">组装<tspan font-weight="700">未发生变化的面</tspan><tspan x="128" dy="25">与切削产生的新面</tspan></text>
+    <text x="128" y="522">1. 更新顶点和面索引<tspan x="128" dy="26">2. 更新拓扑连接关系</tspan><tspan x="128" dy="26">3. 重新排序，构建 BVH</tspan><tspan x="128" dy="26">4. 构建新的 Mesh</tspan></text>
+    <text x="300" y="452" text-anchor="start">空间预切割能减少<tspan x="300" dy="24" font-weight="700">未发生变化的面</tspan>参与计算，<tspan x="300" dy="24">以提高性能。</tspan></text>
+    <text x="128" y="716">结束</text>
+    {{ end }}
+  </svg>
+</div>
+{{ else }}
+{{ $pair := index (dict "stock" (slice "stock" "split") "triangles" (slice "mesh" "split-mesh") "time" (slice "time" "split-time")) $mode }}
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem auto;max-width:{{ if eq $mode "time" }}510px{{ else }}740px{{ end }}">
+  {{ range $i, $name := $pair }}
+    {{ $label := index (slice "未分块" "固定分成四块") $i }}
+    {{ with $.Page.Resources.Get (printf "%s.png" $name) }}
+    <figure style="margin:0;text-align:center">
+      <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0;background:white" alt="{{ $label }}的{{ index (dict "stock" "毛坯" "triangles" "切削网格" "time" "耗时记录") $mode }}"></a>
+      <figcaption style="font-size:.9rem;margin-top:.5rem">{{ $label }}</figcaption>
+    </figure>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}
