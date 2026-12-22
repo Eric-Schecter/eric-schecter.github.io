@@ -490,6 +490,9 @@ body
     transform: none
 
 // Reacts to PJAX content changes as well as full page loads.
+.post_nav
+  padding-block: 1rem
+
 .workshop-detail .post_next
   width: max-content
   grid-template-columns: max-content 1.33rem
@@ -928,9 +931,6 @@ html[data-mode="dim"] .blog-prose .highlight
   grid-template-columns: repeat(3, minmax(0, 1fr))
   gap: clamp(.8rem, 2vw, 1.5rem)
 
-.home-games
-  grid-template-columns: repeat(4, minmax(0, 1fr))
-
 .home-project
   color: var(--text)
 
@@ -955,7 +955,7 @@ html[data-mode="dim"] .blog-prose .highlight
   .home-grid
     grid-template-columns: repeat(2, minmax(0, 1fr))
 
-  .home-grid:not(.home-games) > :first-child
+  .home-grid > :first-child
     grid-column: 1 / -1
 
   .home-overview
@@ -986,3 +986,19 @@ html[data-mode="dim"] .blog-prose .highlight
 @media (max-width: 700px)
   .home-overview
     padding-top: 8rem
+
+// Keep navigation fixed across page transitions and anchor targets visible.
+html
+  scroll-padding-top: 6rem
+
+  @media (max-width: 700px)
+    scroll-padding-top: 8rem
+
+body > header.nav
+  left: 0
+  position: fixed
+  top: 0
+  background: var(--chart-paper)
+  background: color-mix(in srgb, var(--chart-paper) 92%, transparent)
+  backdrop-filter: blur(14px)
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--chart-ink) 14%, transparent)

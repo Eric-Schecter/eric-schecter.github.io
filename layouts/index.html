@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="home-overview">
-  {{ range slice "posts" "games" "workshop" "blog" }}
+  {{ range slice "posts" "workshop" "blog" "games" }}
     {{ $section := site.GetPage (printf "/%s" .) }}
     {{ $heading := cond (eq . "games") "Mini Games" $section.Title }}
     <section aria-labelledby="home-{{ . }}">
@@ -9,9 +9,9 @@
         <a href="{{ $section.RelPermalink }}" aria-label="More {{ $heading }}">More</a>
       </header>
       {{ if eq . "games" }}
-        <div class="home-grid home-games">
+        <div class="home-grid">
           {{/* Games are appended to games.toml in release order. */}}
-          {{ $games := last 4 site.Data.games.games }}
+          {{ $games := last 3 site.Data.games.games }}
           {{ range $i, $_ := $games }}
             {{ partial "game-cards" (slice (index $games (sub (len $games) (add $i 1)))) }}
           {{ end }}
