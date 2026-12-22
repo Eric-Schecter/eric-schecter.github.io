@@ -1042,6 +1042,16 @@ main#pjax-container
     margin: 0
 
 .blog-prose[data-article="ue-hd2d-ocean"]
+  counter-reset: ocean-step
+
+  > h4::before
+    counter-increment: ocean-step
+    content: counter(ocean-step) ". "
+
+  img[src$="/foam-map.png"]
+    width: 50%
+    margin-inline: auto
+
   img[src$=".gif"]
     width: 100%
     height: auto
