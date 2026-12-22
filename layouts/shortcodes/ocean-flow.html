@@ -1,0 +1,20 @@
+<svg viewBox="0 0 304 640" role="img" aria-labelledby="ocean-flow-title"
+     style="display:block;width:100%;max-width:304px;margin:2rem auto;height:auto"
+     fill="currentColor" font-size="16" text-anchor="middle">
+  <title id="ocean-flow-title">平面海水模拟流程</title>
+  <defs>
+    <marker id="ocean-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  {{ $steps := slice "开始" "创建基础平面" "加入法线，开启漫反射和镜面反射" "添加视差映射，模拟海浪效果" "添加环境反射" "模拟水底明暗细节" "添加泡沫" "结束" }}
+  {{ range $i, $label := $steps }}
+  <g transform="translate(152 {{ add 33 (mul $i 82) }})">
+    {{ $end := or (eq $i 0) (eq $i 7) }}
+    <rect x="{{ cond $end -60 -146 }}" y="-24" width="{{ cond $end 120 292 }}" height="48"
+          rx="{{ cond $end 24 5 }}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5" fill="var(--card-surface)"/>
+    <text y="6">{{ $label }}</text>
+    {{ if lt $i 7 }}<path d="M0 24V58" stroke="currentColor" stroke-width="1.5" marker-end="url(#ocean-arrow)"/>{{ end }}
+  </g>
+  {{ end }}
+</svg>
