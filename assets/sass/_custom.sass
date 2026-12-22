@@ -872,3 +872,117 @@ html[data-mode="dim"] .blog-prose .highlight
     &:disabled
       opacity: .45
       cursor: default
+
+// Compact previews link to the full, filterable collections.
+.home-overview
+  width: 92%
+  max-width: 1120px
+  margin: 0 auto 4rem
+  padding-top: 6rem
+
+  section + section
+    margin-top: clamp(1.6rem, 3vw, 2.8rem)
+
+  .game-card h2, .home-project h3
+    margin: .65rem .2rem 0
+    font-size: 1rem
+    line-height: 1.4
+    font-weight: 500
+
+  .game-cover, .home-cover
+    border-radius: .8rem
+
+  .blog-card-text p
+    display: none
+
+.home-heading
+  display: flex
+  align-items: center
+  gap: 1rem
+  margin-bottom: 1rem
+
+  h2
+    font-size: clamp(1.2rem, 2vw, 1.55rem)
+    margin: 0
+
+  &::after
+    content: ""
+    flex: 1
+    height: 1px
+    background: var(--chart-ink)
+    opacity: .28
+
+  a
+    order: 1
+    color: var(--chart-route)
+    padding: .45rem 0
+    font-size: .95rem
+    font-weight: 600
+
+    &:hover, &:focus-visible
+      text-decoration: underline
+      text-underline-offset: .25em
+
+.home-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: clamp(.8rem, 2vw, 1.5rem)
+
+.home-games
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+
+.home-project
+  color: var(--text)
+
+  &:hover, &:focus-visible
+    color: var(--chart-route)
+
+.home-cover
+  position: relative
+  aspect-ratio: 16 / 9
+  overflow: hidden
+  background: var(--card-surface)
+  box-shadow: 0 10px 22px rgba(13,35,40,.12)
+
+  img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    margin: 0
+
+@media (max-width: 760px)
+  .home-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+  .home-grid:not(.home-games) > :first-child
+    grid-column: 1 / -1
+
+  .home-overview
+    .project-origin
+      top: .4rem
+      left: .4rem
+      padding: .22rem .45rem
+      font-size: .68rem
+
+    .blog-card
+      grid-column: 1 / -1
+
+    .blog-card a
+      display: grid
+      grid-template-columns: 30% 1fr
+      align-items: center
+
+    .blog-card-media
+      aspect-ratio: auto
+      height: 100%
+
+    .blog-card-text
+      padding: .65rem
+
+      h2
+        font-size: 1rem
+
+@media (max-width: 700px)
+  .home-overview
+    padding-top: 8rem

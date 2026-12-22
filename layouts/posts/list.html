@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $pages := where site.RegularPages "Section" "posts" }}
+{{ $paginator := .Paginate (after 1 $pages) 2 }}
+<div class="wrap pt-2 mt-2" data-scroll-list>
+  {{ if eq $paginator.PageNumber 1 }}
+    {{ partial "origin-filter" (dict "items" $pages "field" "Params.origin") }}
+    {{ range first 1 $pages }}
+      {{ partial "sailing-card" (dict "page" . "featured" true) }}
+    {{ end }}
+  {{ end }}
+  <div class="grid-2 article_showcase" data-scroll-grid>
+    {{ range $paginator.Pages }}
+      {{ partial "sailing-card" (dict "page" . "featured" false) }}
+    {{ end }}
+  </div>
+  {{ partial "scroll-nav" $paginator }}
+</div>
+{{ end }}

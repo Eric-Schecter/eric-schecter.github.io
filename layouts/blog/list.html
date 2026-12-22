@@ -1,7 +1,7 @@
 {{ define "main" }}
 <section class="wrap blog-page blog-index" aria-label="Blog" data-blog-scroll>
   {{ $blog := site.GetPage "/blog" }}
-  {{ $descending := .Params.blogNumberDescending | default false }}
+  {{ $descending := not .Params.blogAscending }}
   {{ $category := .Params.blogCategory | default "" }}
   {{ $categoryPath := "/blog" }}
   {{ $posts := where $blog.RegularPages "Draft" false }}
@@ -11,28 +11,19 @@
     {{ $multiple := where $posts "Params.blogcategories" "intersect" (slice $category) }}
     {{ $posts = union $legacy $multiple }}
   {{ end }}
-  {{ $earliest := site.GetPage $categoryPath }}
-  {{ $latest := site.GetPage (printf "%s/number-desc" $categoryPath) }}
-  {{ $numbered := slice }}
-  {{ $unnumbered := slice }}
-  {{ range $posts.ByTitle }}
-    {{ if .Params.blogOrder }}
-      {{ $numbered = $numbered | append . }}
-    {{ else }}
-      {{ $unnumbered = $unnumbered | append . }}
-    {{ end }}
-  {{ end }}
-  {{ $direction := cond $descending "desc" "asc" }}
-  {{ $numbered = sort $numbered "Params.blogOrder" $direction }}
-  {{ $paginator := .Paginate ($numbered | append $unnumbered) 8 }}
+  {{ $latest := site.GetPage $categoryPath }}
+  {{ $earliest := site.GetPage (printf "%s/number-asc" $categoryPath) }}
+  {{ $posts = $posts.ByDate }}
+  {{ if $descending }}{{ $posts = $posts.Reverse }}{{ end }}
+  {{ $paginator := .Paginate $posts 8 }}
   <div class="blog-posts-heading">
     <nav class="blog-sort blog-categories" aria-label="文章分类">
-      {{ $allPath := cond $descending "/blog/number-desc" "/blog" }}
+      {{ $allPath := cond $descending "/blog" "/blog/number-asc" }}
       {{ $all := site.GetPage $allPath }}
       <a href="{{ $all.RelPermalink }}"{{ if not $category }} aria-current="true"{{ end }}>全部</a>
       {{ range site.Data.blog_categories.items }}
         {{ $path := printf "/blog/%s" .id }}
-        {{ if $descending }}{{ $path = printf "%s/number-desc" $path }}{{ end }}
+        {{ if not $descending }}{{ $path = printf "%s/number-asc" $path }}{{ end }}
         {{ $destination := site.GetPage $path }}
         <a href="{{ $destination.RelPermalink }}"{{ if eq .id $category }} aria-current="true"{{ end }}>{{ .label }}</a>
       {{ end }}

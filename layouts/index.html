@@ -1,18 +1,42 @@
 {{ define "main" }}
-{{ $pages := where site.RegularPages "Section" "posts" }}
-{{ $paginator := .Paginate (after 1 $pages) 2 }}
-<div class="wrap pt-2 mt-2" data-scroll-list>
-  {{ if eq $paginator.PageNumber 1 }}
-    {{ partial "origin-filter" (dict "items" $pages "field" "Params.origin") }}
-    {{ range first 1 $pages }}
-      {{ partial "sailing-card" (dict "page" . "featured" true) }}
-    {{ end }}
+<div class="home-overview">
+  {{ range slice "posts" "games" "workshop" "blog" }}
+    {{ $section := site.GetPage (printf "/%s" .) }}
+    {{ $heading := cond (eq . "games") "Mini Games" $section.Title }}
+    <section aria-labelledby="home-{{ . }}">
+      <header class="home-heading">
+        <h2 id="home-{{ . }}">{{ $heading }}</h2>
+        <a href="{{ $section.RelPermalink }}" aria-label="More {{ $heading }}">More</a>
+      </header>
+      {{ if eq . "games" }}
+        <div class="home-grid home-games">
+          {{/* Games are appended to games.toml in release order. */}}
+          {{ $games := last 4 site.Data.games.games }}
+          {{ range $i, $_ := $games }}
+            {{ partial "game-cards" (slice (index $games (sub (len $games) (add $i 1)))) }}
+          {{ end }}
+        </div>
+      {{ else if eq . "blog" }}
+        <div class="home-grid">
+          {{ range first 3 $section.RegularPages.ByDate.Reverse }}
+            {{ partial "blog-card" (dict "page" .) }}
+          {{ end }}
+        </div>
+      {{ else }}
+        <div class="home-grid">
+          {{ range first 3 $section.RegularPages.ByDate.Reverse }}
+            <a class="home-project{{ if .Params.preview }} has-sailing-preview{{ end }}" href="{{ .Params.link | default .RelPermalink }}">
+              <div class="home-cover">
+                {{ partial "project-origin" .Params.origin }}
+                <img src="{{ partial "func/getImage" . }}" alt="" loading="lazy" decoding="async">
+                {{ with .Params.preview }}<img class="sailing-preview" data-src="{{ . | relURL }}" alt="" decoding="async">{{ end }}
+              </div>
+              <h3>{{ .Title }}</h3>
+            </a>
+          {{ end }}
+        </div>
+      {{ end }}
+    </section>
   {{ end }}
-  <div class="grid-2 article_showcase" data-scroll-grid>
-    {{ range $paginator.Pages }}
-      {{ partial "sailing-card" (dict "page" . "featured" false) }}
-    {{ end }}
-  </div>
-  {{ partial "scroll-nav" $paginator }}
 </div>
 {{ end }}
