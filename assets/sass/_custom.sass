@@ -186,7 +186,7 @@ body
   width: 100%
   max-width: 780px
   padding-top: 8rem
-  padding-bottom: 4rem
+  padding-bottom: 1rem
 
 .blog-heading
   margin-bottom: 3rem
@@ -417,22 +417,40 @@ body
 
 @media (max-width: 700px)
   .nav-menu
-    flex-wrap: wrap
-    padding-right: 0
+    padding-inline: 2vw 3vw
+    gap: 1vw
+
+    .nav-brand
+      padding-inline: 0
+      font-size: clamp(18px, 5.5vw, 32px) !important
+      white-space: nowrap
 
   .nav-actions
-    flex-wrap: wrap
-    justify-content: flex-end
-    max-width: 100%
-    gap: 12px !important
+    min-width: 0
+    --nav-icon: clamp(18px, 5vw, 28px)
+    --nav-space: calc(var(--nav-icon) * .36)
+    gap: 0 !important
 
-  .blog-page
-    padding-top: 11rem
+    > a, .bgm_player
+      display: grid
+      place-items: center
+      flex: 0 1 calc(var(--nav-icon) + var(--nav-space)) !important
+      width: calc(var(--nav-icon) + var(--nav-space))
+      min-width: var(--nav-icon)
+      height: 44px
+      padding-block: 0
+
+      svg
+        width: var(--nav-icon)
+        height: var(--nav-icon)
+
+    .color_mode
+      margin-left: calc(var(--nav-space) / 2 + 4px) !important
 
 .workshop-page
   width: 100%
   padding-top: 8rem
-  padding-bottom: 4rem
+  padding-bottom: 1rem
 
 .workshop-heading
   margin-bottom: 2rem
@@ -502,10 +520,6 @@ body
 body:has(.workshop-page, .workshop-detail) .nautical-background
   opacity: .12
 
-@media (max-width: 700px)
-  .workshop-page
-    padding-top: 11rem
-
 @media (max-width: 600px)
   .workshop-grid
     grid-template-columns: 1fr
@@ -514,7 +528,7 @@ body:has(.workshop-page, .workshop-detail) .nautical-background
   width: 100%
   max-width: 1320px
   margin: 0 auto
-  padding: 8.5rem 32px 5rem
+  padding: 8.5rem 32px 1rem
 
 @media (scripting: none)
   .games-grid > noscript
@@ -582,7 +596,7 @@ body:has(.games-page) .nautical-background
 
 @media (max-width: 700px)
   .games-page
-    padding: 11rem 22px 3rem
+    padding-inline: 22px
 
   .games-grid
     grid-template-columns: repeat(2, minmax(0, 1fr))
@@ -880,7 +894,7 @@ html[data-mode="dim"] .blog-prose .highlight
 .home-overview
   width: 92%
   max-width: 1120px
-  margin: 0 auto 4rem
+  margin: 0 auto 1rem
   padding-top: 6rem
 
   section + section
@@ -965,34 +979,46 @@ html[data-mode="dim"] .blog-prose .highlight
       padding: .22rem .45rem
       font-size: .68rem
 
-    .blog-card
-      grid-column: 1 / -1
-
     .blog-card a
-      display: grid
-      grid-template-columns: 30% 1fr
-      align-items: center
+      background: transparent
+      border: none
+      border-radius: 0
+
+      &:hover, &:focus-visible
+        color: var(--chart-route)
 
     .blog-card-media
-      aspect-ratio: auto
-      height: 100%
+      aspect-ratio: 16 / 9
+      overflow: hidden
+      border-radius: .8rem
+      box-shadow: 0 10px 22px rgba(13,35,40,.12)
+
+    .blog-card-meta
+      display: none
 
     .blog-card-text
-      padding: .65rem
+      padding: 0
 
       h2
+        margin: .65rem .2rem 0
         font-size: 1rem
+        font-weight: 500
+        line-height: 1.4
+        -webkit-line-clamp: 3
 
 @media (max-width: 700px)
-  .home-overview
-    padding-top: 8rem
+  .blog-page, .workshop-page, .games-page, .home-overview
+    padding-top: 5rem
 
 // Keep navigation fixed across page transitions and anchor targets visible.
 html
   scroll-padding-top: 6rem
 
   @media (max-width: 700px)
-    scroll-padding-top: 8rem
+    scroll-padding-top: 4rem
+
+.nav-menu
+  padding-block: 2px
 
 body > header.nav
   left: 0
@@ -1002,3 +1028,15 @@ body > header.nav
   background: color-mix(in srgb, var(--chart-paper) 92%, transparent)
   backdrop-filter: blur(14px)
   box-shadow: 0 1px 0 color-mix(in srgb, var(--chart-ink) 14%, transparent)
+
+main#pjax-container
+  padding-bottom: 1rem
+
+.footer.wrap
+  min-height: 0
+  padding-top: .75rem
+  // Override the theme's mobile !important rule.
+  padding-bottom: .75rem !important
+
+  p
+    margin: 0
