@@ -17,7 +17,7 @@
   {{ if $descending }}{{ $posts = $posts.Reverse }}{{ end }}
   {{ $paginator := .Paginate $posts 8 }}
   <div class="blog-posts-heading">
-    <nav class="blog-sort blog-categories" aria-label="文章分类">
+    <nav class="blog-sort blog-categories" aria-label="文章分类，可多选，需同时匹配" data-category="{{ $category }}">
       {{ $allPath := cond $descending "/blog" "/blog/number-asc" }}
       {{ $all := site.GetPage $allPath }}
       <a href="{{ $all.RelPermalink }}"{{ if not $category }} aria-current="true"{{ end }}>全部</a>
@@ -25,7 +25,7 @@
         {{ $path := printf "/blog/%s" .id }}
         {{ if not $descending }}{{ $path = printf "%s/number-asc" $path }}{{ end }}
         {{ $destination := site.GetPage $path }}
-        <a href="{{ $destination.RelPermalink }}"{{ if eq .id $category }} aria-current="true"{{ end }}>{{ .label }}</a>
+        <a data-category="{{ .id }}" href="{{ $destination.RelPermalink }}"{{ if eq .id $category }} aria-current="true"{{ end }}>{{ .label }}</a>
       {{ end }}
     </nav>
     <nav class="blog-sort blog-order" aria-label="按时间排序">
@@ -39,11 +39,12 @@
   </div>
   <div class="blog-card-grid">
     {{ range $paginator.Pages }}
-      {{ partial "blog-card" (dict "page" . "hideCategory" $category) }}
+      {{ partial "blog-card" (dict "page" .) }}
     {{ else }}
       <p>日志即将启航。</p>
     {{ end }}
   </div>
+  <p data-blog-empty hidden role="status">日志即将启航。</p>
   {{ if gt $paginator.TotalPages 1 }}
   <nav class="blog-pagination" aria-label="博客分页" data-blog-page="{{ $paginator.PageNumber }}" data-blog-start="{{ $paginator.First.URL }}">
     {{ with $paginator.Prev }}<a href="{{ .URL }}?manual=1">← 上一页</a>{{ end }}

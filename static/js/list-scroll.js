@@ -1,5 +1,54 @@
 let stopLoading = () => {};
 
+// Hugo supplies the first category's paginated list. Narrow each batch by the rest.
+function setupCategories(list, grid, pagination) {
+  const nav = list.querySelector('.blog-categories');
+  if (!nav) return null;
+  const all = nav.querySelector('a');
+  const links = [...nav.querySelectorAll('a[data-category]')];
+  const urls = new Map(links.map(a => [a.dataset.category, a.href]));
+  const primary = nav.dataset.category;
+  const extras = new URLSearchParams(location.search).getAll('tag');
+  const selected = [...new Set([primary, ...extras].filter(id => urls.has(id)))];
+
+  function withTags(href, tags) {
+    const url = new URL(href, location.href);
+    url.searchParams.delete('tag');
+    for (const tag of tags) url.searchParams.append('tag', tag);
+    return url.href;
+  }
+
+  if (selected.length) all.removeAttribute('aria-current');
+  for (const link of links) {
+    const id = link.dataset.category;
+    const active = selected.includes(id);
+    const [first, ...rest] = active ? selected.filter(tag => tag !== id) : [...selected, id];
+    link.href = withTags(urls.get(first) || all.href, rest);
+    if (active) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+    link.title = active ? '取消选择' : '选择标签，可多选（同时满足）';
+  }
+
+  const additional = selected.filter(id => id !== primary);
+  if (!additional.length) return null;
+  const order = list.querySelector('.blog-order a');
+  order.href = withTags(order.href, additional);
+  if (pagination) pagination.dataset.blogStart = withTags(pagination.dataset.blogStart, additional);
+
+  grid.querySelector(':scope > p')?.remove();
+  return function applyTags(hasNext) {
+    for (const card of grid.querySelectorAll('.blog-card')) {
+      const tags = card.dataset.categories.split(' ');
+      if (!additional.every(tag => tags.includes(tag))) card.remove();
+    }
+    const empty = !grid.querySelector('.blog-card');
+    list.querySelector('[data-blog-empty]').hidden = !empty || hasNext;
+    for (const link of pagination?.querySelectorAll('a') || []) {
+      link.href = withTags(link.href, additional);
+    }
+  };
+}
+
 function initializeListScroll() {
   stopLoading();
   stopLoading = () => {};
@@ -15,6 +64,8 @@ function initializeListScroll() {
   };
   const filter = list.querySelector('.origin-filter');
   const pagination = list.querySelector('.blog-pagination');
+  const applyTags = setupCategories(list, grid, pagination);
+  applyTags?.(!!pagination?.querySelector('[data-blog-next]'));
   const manual = new URL(location.href).searchParams.has('manual');
   const canObserve = 'IntersectionObserver' in window;
   if (filter && (!pagination || (canObserve && !manual))) {
@@ -89,6 +140,8 @@ function initializeListScroll() {
       } else {
         status.textContent = isBlog ? '已加载全部文章' : '';
       }
+      applyTags?.(!!following);
+      if (applyTags && !grid.childElementCount) status.textContent = '';
     } catch (error) {
       if (error.name !== 'AbortError') {
         pagination.hidden = false;

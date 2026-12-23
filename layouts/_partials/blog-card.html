@@ -1,11 +1,12 @@
-{{ $hideCategory := .hideCategory }}
 {{ with .page }}
 {{ $cover := .Resources.GetMatch (.Params.cover | default "cover.*") }}
 {{ if not $cover }}{{ $cover = .Resources.GetMatch "fox-comparison.png" }}{{ end }}
 {{ if not $cover }}{{ $cover = .Resources.GetMatch "comparison.png" }}{{ end }}
 {{ if not $cover }}{{ $cover = .Resources.GetMatch "case-flow.svg" }}{{ end }}
 
-<article class="blog-card">
+{{ $ids := .Params.blogCategories | default (slice) }}
+{{ with .Params.blogCategory }}{{ $ids = $ids | append . }}{{ end }}
+<article class="blog-card" data-categories="{{ delimit $ids " " }}">
   <a href="{{ .RelPermalink }}">
     <div class="blog-card-media">
       {{ with $cover }}<img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">{{ end }}
@@ -13,11 +14,7 @@
     <div class="blog-card-text">
       <div class="blog-card-meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
-        {{ if not $hideCategory }}
-          {{ $ids := .Params.blogCategories | default (slice) }}
-          {{ with .Params.blogCategory }}{{ $ids = $ids | append . }}{{ end }}
-          {{ range where site.Data.blog_categories.items "id" "in" $ids }}<span>{{ .label }}</span>{{ end }}
-        {{ end }}
+        {{ range where site.Data.blog_categories.items "id" "in" $ids }}<span>{{ .label }}</span>{{ end }}
       </div>
       <h2>{{ .Title }}</h2>
       <p>{{ .Description | default (.Summary | plainify | truncate 95) }}</p>

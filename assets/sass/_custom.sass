@@ -246,6 +246,11 @@ body
 .blog-categories
   justify-content: flex-start
 
+  a[aria-current="true"]
+    color: var(--chart-route)
+    border-color: currentColor
+    background: color-mix(in srgb, var(--chart-route) 10%, var(--card-surface))
+
 .blog-order
   margin-left: auto
   align-self: flex-start
