@@ -2,7 +2,7 @@
 title = "用 Go + TypeScript 搭建任务记录面板（一）"
 date = "2026-12-16T20:39:00+08:00"
 description = "从前端视角理解 Go 后端，跟着一次任务提交，看请求如何经过 Gin 和 GORM，最终写入 SQLite。"
-blogCategories = ["work", "engineering"]
+blogCategories = ["work"]
 blogOrder = 32
 +++
 
