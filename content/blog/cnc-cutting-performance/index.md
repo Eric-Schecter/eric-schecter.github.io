@@ -2,7 +2,7 @@
 title = "Web 端 CNC 3D 切削仿真：多线程与空间分块优化"
 date = "2026-12-18T00:00:00+08:00"
 description = "用 Web Worker 线程池预先计算切削结果，再把毛坯分成四块。在这次测试中，单步切削耗时从约 130 ms 降到约 50 ms。"
-blogCategories = ["work", "geometry"]
+blogCategories = ["work", "geometry", "game-rendering"]
 blogOrder = 33
 +++
 
