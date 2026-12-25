@@ -1,0 +1,3 @@
+<img src="{{ .src | relURL }}" alt="{{ .alt | default "" }}" decoding="async"
+  {{ if .variants }}srcset="{{ delimit .variants ", " | safeHTMLAttr }}" sizes="{{ .sizes }}"{{ end }}
+  {{ if .eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>

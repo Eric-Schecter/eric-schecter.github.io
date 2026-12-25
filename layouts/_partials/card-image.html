@@ -1,0 +1,28 @@
+{{- $image := .resource -}}
+{{- $src := .src -}}
+{{- if and $src (not (strings.Contains $src "/")) }}{{ $src = printf "images/%s" $src }}{{ end -}}
+{{- $variants := slice -}}
+{{- if and (not $image) (not (urls.Parse $src).IsAbs) -}}
+  {{- $image = resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- end -}}
+{{- if $image -}}
+  {{- if in (slice "png" "jpeg" "webp") $image.MediaType.SubType -}}
+    {{- range slice 480 720 1080 -}}
+      {{- $width := math.Min . $image.Width | int -}}
+      {{- $thumb := $image.Resize (printf "%dx webp q78" $width) -}}
+      {{- $variants = $variants | append (printf "%s %dw" $thumb.RelPermalink $width) -}}
+      {{- if le . 720 }}{{ $src = $thumb.RelPermalink }}{{ end -}}
+      {{- if eq $width $image.Width }}{{ break }}{{ end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $src = $image.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $sizes := .sizes | default "(max-width: 760px) 92vw, (max-width: 1220px) 30vw, 358px" -}}
+{{- $defer := .defer -}}
+{{- $markup := partial "card-img-tag" (dict "src" $src "variants" $variants "sizes" $sizes "alt" .alt "eager" .eager) -}}
+{{- if $defer -}}
+  <template data-card-image>{{ $markup }}</template><noscript>{{ $markup }}</noscript>
+{{- else -}}
+  {{ $markup }}
+{{- end -}}

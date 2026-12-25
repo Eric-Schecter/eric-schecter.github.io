@@ -2,7 +2,7 @@
     <a data-origin="{{ .origin }}" class="game-card" href="{{ .url }}" aria-label="Play {{ .name }} ({{ if eq .origin "ai" }}AI{{ else }}Human{{ end }})">
       <div class="game-cover">
         {{ partial "project-origin" .origin }}
-        <img loading="lazy" src="{{ .image | relURL }}" alt="{{ .name }} cover art" width="1672" height="941" decoding="async" />
+        {{ partial "card-image" (dict "src" .image "alt" (printf "%s cover art" .name) "defer" .home "sizes" (cond (default false .home) .sizes "(max-width: 480px) 92vw, (max-width: 700px) 46vw, 380px")) }}
         <span class="game-play" aria-hidden="true">Play ↗</span>
       </div>
       <h2>{{ .name }}</h2>

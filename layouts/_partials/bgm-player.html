@@ -43,7 +43,7 @@
    if (buffer) return Promise.resolve(buffer);
    if (loading) return loading;
    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
-   loading = fetch('/assets/audios/bgm.mp3?v=20261105')
+   loading = fetch('/assets/audios/bgm.mp3?v=20261105', { priority: 'low' })
      .then(r => { if (!r.ok) throw Error('Audio unavailable'); return r.arrayBuffer(); })
      .then(b => ctx.decodeAudioData(b))
      .then(decoded => { buffer = decoded; return decoded; })
@@ -92,8 +92,10 @@
  // Retry from a real click when the browser blocks playback on page load.
  document.addEventListener('click', tryAutoplay);
  ui();
- try { prepare().catch(() => ui()); } catch (_) { ui(); }
- tryAutoplay();
+ window.addEventListener('load', () => {
+   if (window.requestIdleCallback) window.requestIdleCallback(tryAutoplay, { timeout: 2000 });
+   else setTimeout(tryAutoplay, 300);
+ }, { once: true });
 })();
 
 </script>

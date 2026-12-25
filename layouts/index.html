@@ -1,7 +1,8 @@
 {{ define "main" }}
 <div class="home-overview">
-  {{ range slice "posts" "workshop" "blog" "games" }}
+  {{ range slice "posts" "blog" "workshop" "games" }}
     {{ $section := site.GetPage (printf "/%s" .) }}
+    {{ $smallCard := "(max-width: 760px) 45vw, (max-width: 1220px) 30vw, 358px" }}
     {{ $heading := cond (eq . "games") "Mini Games" $section.Title }}
     <section aria-labelledby="home-{{ . }}">
       <header class="home-heading">
@@ -13,22 +14,23 @@
           {{/* Games are appended to games.toml in release order. */}}
           {{ $games := last 3 site.Data.games.games }}
           {{ range $i, $_ := $games }}
-            {{ partial "game-cards" (slice (index $games (sub (len $games) (add $i 1)))) }}
+            {{ $game := index $games (sub (len $games) (add $i 1)) }}
+            {{ partial "game-cards" (slice (merge $game (dict "home" true "sizes" (cond (gt $i 0) $smallCard "")))) }}
           {{ end }}
         </div>
       {{ else if eq . "blog" }}
         <div class="home-grid">
-          {{ range first 3 $section.RegularPages.ByDate.Reverse }}
-            {{ partial "blog-card" (dict "page" .) }}
+          {{ range $i, $page := first 3 $section.RegularPages.ByDate.Reverse }}
+            {{ partial "blog-card" (dict "page" . "home" true "sizes" (cond (gt $i 0) $smallCard "")) }}
           {{ end }}
         </div>
       {{ else }}
         <div class="home-grid">
-          {{ range first 3 $section.RegularPages.ByDate.Reverse }}
+          {{ range $i, $page := first 3 $section.RegularPages.ByDate.Reverse }}
             <a class="home-project{{ if .Params.preview }} has-sailing-preview{{ end }}" href="{{ .Params.link | default .RelPermalink }}">
               <div class="home-cover">
                 {{ partial "project-origin" .Params.origin }}
-                <img src="{{ partial "func/getImage" . }}" alt="" loading="lazy" decoding="async">
+                {{ partial "card-image" (dict "src" (.Params.image | default "images/thumbnail.svg") "sizes" (cond (gt $i 0) $smallCard "") "eager" (eq .Section "posts") "defer" (eq .Section "workshop")) }}
                 {{ with .Params.preview }}<img class="sailing-preview" data-src="{{ . | relURL }}" alt="" decoding="async">{{ end }}
               </div>
               <h3>{{ .Title }}</h3>

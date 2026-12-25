@@ -6,5 +6,6 @@
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
   </header>
   <div class="blog-prose" data-article="{{ .File.ContentBaseName }}">{{ .Content }}</div>
+  {{ partial "detail-nav" . }}
 </article>
 {{ end }}

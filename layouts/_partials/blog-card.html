@@ -9,7 +9,7 @@
 <article class="blog-card" data-categories="{{ delimit $ids " " }}">
   <a href="{{ .RelPermalink }}">
     <div class="blog-card-media">
-      {{ with $cover }}<img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">{{ end }}
+      {{ with $cover }}{{ partial "card-image" (dict "resource" . "defer" $.home "sizes" $.sizes) }}{{ end }}
     </div>
     <div class="blog-card-text">
       <div class="blog-card-meta">

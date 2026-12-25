@@ -2,3 +2,12 @@ baseURL = 'https://example.org/'
 languageCode = 'en-us'
 title = 'BrokenTriangle'
 theme = "newsroom"
+
+# Let Hugo process static covers without changing the original public URLs.
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "static/images"
+target = "assets/images"

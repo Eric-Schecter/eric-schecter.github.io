@@ -513,15 +513,6 @@ body
     transform: none
 
 // Reacts to PJAX content changes as well as full page loads.
-.post_nav
-  padding-block: 1rem
-
-.workshop-detail .post_next
-  width: max-content
-  grid-template-columns: max-content 1.33rem
-  gap: .4rem
-  white-space: nowrap
-
 body:has(.workshop-page, .workshop-detail) .nautical-background
   opacity: .12
 
@@ -1076,3 +1067,41 @@ main#pjax-container
     max-width: 487px
     height: auto
     margin-inline: auto
+
+.post .blog-eyebrow
+  display: block
+  max-width: 840px
+  margin-inline: auto
+
+.detail-nav
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1rem
+  margin: 2rem auto 0
+  padding-top: .75rem
+  border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent)
+
+  a
+    padding: .5rem 0
+    color: var(--text)
+    line-height: 1.5
+    overflow-wrap: anywhere
+
+    &:hover, &:focus-visible
+      color: var(--chart-route)
+
+  span
+    display: block
+    margin-bottom: .25rem
+    color: var(--chart-route)
+    font-size: .85rem
+
+  [rel="next"]
+    grid-column: 2
+    text-align: right
+
+  @media (max-width: 600px)
+    font-size: .9rem
+
+    a:only-child
+      grid-column: 1 / -1

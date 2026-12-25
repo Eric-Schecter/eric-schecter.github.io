@@ -1,0 +1,19 @@
+{{ $pages := where .CurrentSection.RegularPages "Draft" .Draft }}
+{{ $pages = $pages.ByDate.Reverse }}
+{{ $blog := eq .Section "blog" }}
+{{ if gt (len $pages) 1 }}
+<nav class="detail-nav" aria-label="{{ cond $blog "相邻文章" "Adjacent projects" }}">
+  {{ with $pages.Next . }}
+    <a rel="prev" href="{{ .RelPermalink }}">
+      <span>← {{ cond $blog "上一篇" "Previous" }}</span>
+      {{ .Title }}
+    </a>
+  {{ end }}
+  {{ with $pages.Prev . }}
+    <a rel="next" href="{{ .RelPermalink }}">
+      <span>{{ cond $blog "下一篇" "Next" }} →</span>
+      {{ .Title }}
+    </a>
+  {{ end }}
+</nav>
+{{ end }}

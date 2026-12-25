@@ -12,6 +12,30 @@
     {{ partialCached "sprites" . }}
     {{ partial "eileen" . }}
 
+    <script>
+      // Keep offscreen home cards out of the browser's initial image queue.
+      let coverObserver;
+      function showCovers() {
+        coverObserver?.disconnect();
+        const covers = document.querySelectorAll('template[data-card-image]');
+        if (!covers.length) return;
+        if (!('IntersectionObserver' in window)) {
+          covers.forEach(t => t.replaceWith(t.content));
+          return;
+        }
+        coverObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const template = entry.target.querySelector('template[data-card-image]');
+            if (template) template.replaceWith(template.content);
+            coverObserver.unobserve(entry.target);
+          }
+        }, { rootMargin: '160px 0px' });
+        covers.forEach(t => coverObserver.observe(t.parentElement));
+      }
+      showCovers();
+      document.addEventListener('pjax:success', showCovers);
+    </script>
     <script src="/js/simple-pjax.min.js"></script>
     <script type="module" src="{{ "js/sailing-previews.js" | relURL }}?v=2"></script>
     <script type="module" src="{{ "js/films.js" | relURL }}?v=3"></script>

@@ -13,7 +13,12 @@
       import({{ "eileen/widget.js" | relURL }} + '?v=no-hover-11');
     }
   }
-  mobile.addEventListener('change', updateCompanion);
-  updateCompanion();
+  function scheduleCompanion() {
+    mobile.addEventListener('change', updateCompanion);
+    if (window.requestIdleCallback) window.requestIdleCallback(updateCompanion, { timeout: 2500 });
+    else setTimeout(updateCompanion, 500);
+  }
+  if (document.readyState === 'complete') scheduleCompanion();
+  else window.addEventListener('load', scheduleCompanion, { once: true });
 </script>
 {{ end }}
