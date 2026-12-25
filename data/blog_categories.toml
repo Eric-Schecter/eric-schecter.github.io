@@ -11,10 +11,6 @@ id = "technical-art"
 label = "视觉效果"
 
 [[items]]
-id = "graphics-tools"
-label = "图形工具"
-
-[[items]]
 id = "work"
 label = "工作"
 
